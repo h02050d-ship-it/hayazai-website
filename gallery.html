@@ -45,6 +45,30 @@
       cursor: pointer;
       transition: all 0.18s;
     }
+    .gallery-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gallery-filter-row + .gallery-filter-row { margin-top: 12px; }
+    .gallery-filter-label {
+      font-size: 0.78rem;
+      color: var(--text-mid);
+      min-width: 3.2em;
+    }
+    .gallery-filter-btn .cnt { opacity: .6; margin-left: 4px; font-size: .75rem; }
+    .gallery-card-grade {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border: 1px solid #e8ddd0;
+      border-radius: 10px;
+      font-size: .72rem;
+      color: var(--wood-dark);
+      background: #fbf7f2;
+    }
+    .gallery-empty { grid-column: 1 / -1; text-align: center; color: var(--text-mid); padding: 40px 0; }
     .gallery-filter-btn.active,
     .gallery-filter-btn:hover {
       background: var(--wood-dark);
@@ -220,6 +244,8 @@
 
     <!-- フィルター -->
     <div class="gallery-filter">
+     <div class="gallery-filter-row" id="filter-cat">
+      <span class="gallery-filter-label">用途</span>
       <button class="gallery-filter-btn active" data-filter="all">すべて</button>
       <button class="gallery-filter-btn" data-filter="flooring">フローリング</button>
       <button class="gallery-filter-btn" data-filter="panel">羽目板</button>
@@ -227,6 +253,11 @@
       <button class="gallery-filter-btn" data-filter="sauna">サウナ</button>
       <button class="gallery-filter-btn" data-filter="diy">DIY・個性派</button>
       <button class="gallery-filter-btn" data-filter="process">施工中</button>
+     </div>
+     <div class="gallery-filter-row" id="filter-grade">
+      <span class="gallery-filter-label">等級</span>
+      <!-- 事例がある等級だけ JS で表示 -->
+     </div>
     </div>
 
     <!-- ギャラリーグリッド -->
@@ -431,6 +462,45 @@ const GALLERY_ITEMS = [
 ];
 
 let currentFilter = 'all';
+let currentGrade = 'all';
+
+// 等級：使用商品(product)の表記から自動判定（無節／小節／節有 A級／節有 B級）
+const GRADES = [
+  {key:'mubushi', label:'無節'},
+  {key:'kobushi', label:'小節'},
+  {key:'fushi-a', label:'節有 A級'},
+  {key:'fushi-b', label:'節有 B級'},
+];
+function gradeOf(item) {
+  const p = item.product || '';
+  if (p.includes('無節')) return 'mubushi';
+  if (p.includes('小節')) return 'kobushi';
+  if (p.includes('節有') && p.includes('B級')) return 'fushi-b';
+  if (p.includes('節有') && p.includes('A級')) return 'fushi-a';
+  return '';  // 等級の記載なし → 「すべて」のときだけ表示
+}
+function gradeLabel(key) {
+  const g = GRADES.find(x => x.key === key);
+  return g ? g.label : '';
+}
+
+function buildGradeFilter() {
+  const row = document.getElementById('filter-grade');
+  const counts = {};
+  GALLERY_ITEMS.forEach(it => { const g = gradeOf(it); if (g) counts[g] = (counts[g] || 0) + 1; });
+  const btns = [`<button class="gallery-filter-btn active" data-grade="all">すべて</button>`]
+    .concat(GRADES.filter(g => counts[g.key]).map(g =>
+      `<button class="gallery-filter-btn" data-grade="${g.key}">${g.label}<span class="cnt">${counts[g.key]}</span></button>`));
+  row.insertAdjacentHTML('beforeend', btns.join(''));
+  row.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      row.querySelectorAll('.gallery-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentGrade = btn.dataset.grade;
+      renderGallery();
+    });
+  });
+}
 
 // 画像URL → ベース名（拡張子なし）
 function imgBase(src) {
@@ -477,9 +547,14 @@ function buildPictureModal(item) {
 
 function renderGallery() {
   const grid = document.getElementById('gallery-grid');
-  const filtered = currentFilter === 'all'
-    ? GALLERY_ITEMS
-    : GALLERY_ITEMS.filter(item => item.cat.includes(currentFilter));
+  const filtered = GALLERY_ITEMS.filter(item =>
+    (currentFilter === 'all' || item.cat.includes(currentFilter)) &&
+    (currentGrade === 'all' || gradeOf(item) === currentGrade));
+
+  if (!filtered.length) {
+    grid.innerHTML = '<p class="gallery-empty">この組み合わせの施工事例はまだありません。用途か等級を「すべて」に戻してご覧ください。</p>';
+    return;
+  }
 
   grid.innerHTML = filtered.map((item, idx) => `
     <div class="gallery-card" onclick="openModal(${item.id})">
@@ -487,7 +562,7 @@ function renderGallery() {
         ${buildPictureCard(item, idx < 6)}
       </div>
       <div class="gallery-card-body">
-        <div class="gallery-card-tag">${item.tags.slice(0, 2).join(' · ')}</div>
+        <div class="gallery-card-tag">${item.tags.slice(0, 2).join(' · ')}${gradeOf(item) ? `<span class="gallery-card-grade">${gradeLabel(gradeOf(item))}</span>` : ''}</div>
         <div class="gallery-card-title">${item.title}</div>
         <div class="gallery-card-desc">${item.location}</div>
       </div>
@@ -518,9 +593,9 @@ function closeModal() {
 }
 
 // フィルター
-document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+document.querySelectorAll('#filter-cat .gallery-filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.gallery-filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#filter-cat .gallery-filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentFilter = btn.dataset.filter;
     renderGallery();
@@ -533,7 +608,7 @@ document.getElementById('gallery-modal').addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-document.addEventListener('DOMContentLoaded', renderGallery);
+document.addEventListener('DOMContentLoaded', () => { buildGradeFilter(); renderGallery(); });
 </script>
 </body>
 </html>
