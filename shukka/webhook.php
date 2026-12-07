@@ -99,19 +99,22 @@ if (count($ackQueue) > 0) {
 function setShipDueFromShuka($fb, $r){
     $j = json_decode((string)$r, true);
     if (!is_array($j) || empty($j['ok']) || !empty($j['skipped'])) return '';
-    $d = isset($j['shipDate']) ? (string)$j['shipDate'] : '';
-    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $d)) return 'skip(no shipDate)';
+    $d0 = isset($j['shipDate']) ? (string)$j['shipDate'] : '';
+    $re = '/^\d{4}-\d{2}-\d{2}$/';
     $done = array();
     foreach ((isset($j['targets']) && is_array($j['targets'])) ? $j['targets'] : array() as $t) {
+        // 12/7〜 1通に積込日が2つある連絡（明日=下館／10日=ミトモク）は取引先ごとの shipDate を使う
+        $d = (isset($t['shipDate']) && preg_match($re, (string)$t['shipDate'])) ? (string)$t['shipDate'] : $d0;
+        if (!preg_match($re, $d)) continue;
         foreach ((isset($t['itemKeys']) && is_array($t['itemKeys'])) ? $t['itemKeys'] : array() as $k) {
             if (!is_string($k) || $k === '' || isset($done[$k])) continue;
             $ok = shkFbPatch($fb, '/items/' . rawurlencode($k), array('due' => $d, 'due_src' => 'naito_line ' . date('Y-m-d H:i')));
-            $done[$k] = $ok ? 'ok' : 'NG';
+            $done[$k] = $d . ($ok ? ' ok' : ' NG');
         }
     }
-    if (!$done) return 'skip(no items)';
+    if (!$done) return 'skip(no items or shipDate)';
     $o = array(); foreach ($done as $k => $v) $o[] = $k . ':' . $v;
-    return $d . ' ' . implode(',', $o);
+    return implode(',', $o);
 }
 function pushText($token, $to, $text){
     $payload = json_encode(array('to' => $to, 'messages' => array(array('type' => 'text', 'text' => $text))), JSON_UNESCAPED_UNICODE);
