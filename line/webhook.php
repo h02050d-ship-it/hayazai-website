@@ -60,6 +60,11 @@ const PHOTO_FLOW_ENABLED = false;
 // 「お問い合わせ」に書かれた内容へ AI が一次回答するか。false にすると
 // 「受け付けました。スタッフが返信します」だけを返す（人の返信は変わらず必要）。
 const AI_ANSWER_ENABLED = true;
+// 2026-12-09 簡易受付モード。ボタン選択式の見積もり・お問い合わせの質問（ウィザード）と
+// AI一次回答を止め、「内容をまとめてこのトークに書いてください」と1回案内するだけにする。
+// 12/8 田畑様が見積もりを3回やり直す等、ウィザードが使いにくかったため。
+// 作り直して実機テストが済むまで true。false で従来のウィザードに戻る。
+const SIMPLE_MODE = true;
 
 // LINEプロフィールから表示名を取る（取れなければ「（名前不明）」）
 function lineDisplayName(string $userId, string $token): string {
@@ -496,6 +501,80 @@ function pcFinalize(array $state, string $userId, string $displayName, array $PC
 }
 
 // =====================================================================
+//  簡易受付モード（SIMPLE_MODE）
+// =====================================================================
+const SIMPLE_QUOTE_GUIDE =
+    "お見積もりのご依頼ありがとうございます🌲\n"
+  . "下の内容を、このトークにまとめて書いて送ってください（分かる範囲でOK・何回に分けて送っても大丈夫です）。\n\n"
+  . "・商品（例：桧フローリング、桧羽目板）\n"
+  . "・節のグレード（無節／上小節／小節／節あり など）\n"
+  . "・使う場所と広さ（例：床30㎡、天井70㎡＋壁200㎡）\n"
+  . "・お届け先（市区町村）\n"
+  . "・時期の目安（例：2〜3ヶ月後）\n\n"
+  . "床と壁など、複数の商品も1回のメッセージで大丈夫です。\n"
+  . "担当者が営業時間内（平日8:00〜17:00）にこのトークでお返事します。\n"
+  . "お急ぎの場合はお電話（0538-58-2395）もどうぞ。";
+const SIMPLE_INQUIRY_GUIDE =
+    "お問い合わせありがとうございます🌲\n"
+  . "ご質問・ご相談の内容を、このトークにそのまま書いて送ってください。\n"
+  . "無料サンプルのご請求は「お名前・ご住所（郵便番号も）・ご希望の商品」をお書きください。\n\n"
+  . "担当者が営業時間内（平日8:00〜17:00）にこのトークでお返事します。\n"
+  . "お急ぎの場合はお電話（0538-58-2395）もどうぞ。";
+const SIMPLE_ACK =
+    "メッセージありがとうございます🌲\n"
+  . "担当者が内容を確認し、営業時間内（平日8:00〜17:00）にこのトークでお返事します。\n"
+  . "お急ぎの場合はお電話（0538-58-2395）もどうぞ。";
+
+function handleSimpleMode(array $ev, string $type, string $replyToken, string $userId, string $token, string $staffEmail): void {
+    // 旧ウィザードの途中状態が残っていたら捨てる
+    clearState($userId);
+
+    // 旧ウィザードのボタン（以前のトークに残っているもの）が押された
+    if ($type === 'postback') {
+        replyMessages($replyToken, [textMsg(SIMPLE_QUOTE_GUIDE)], $token);
+        return;
+    }
+    if ($type !== 'message') return;
+
+    $mtype = $ev['message']['type'] ?? '';
+    if ($mtype === 'text') {
+        $text = trim($ev['message']['text'] ?? '');
+        if ($text === '') return;
+        // リッチメニューのボタン（押すとこの言葉が届く）→ 書き方の案内だけ。通知はしない
+        if (in_array($text, QUOTE_TRIGGERS, true)) {
+            replyMessages($replyToken, [textMsg(SIMPLE_QUOTE_GUIDE)], $token);
+            return;
+        }
+        if (in_array($text, ['お問い合わせ', 'お問合せ', '問い合わせ'], true)) {
+            replyMessages($replyToken, [textMsg(SIMPLE_INQUIRY_GUIDE)], $token);
+            return;
+        }
+        if (in_array($text, PHOTO_TRIGGERS, true)) {
+            notifyStaffOfManualMessage($userId, $text . '（施工写真ボタン）', $token, $staffEmail);
+            replyMessages($replyToken, [textMsg(
+                "施工写真のご提供、ありがとうございます🌲\n"
+              . "お手数ですが、下のページからご応募ください（謝礼のAmazonギフトカード300円分をお送りします）。\n\n"
+              . "https://hayazai.com/photo.html\n\n"
+              . "このトークに写真を直接送っていただいても構いません。担当者が確認してご連絡します。"
+            )], $token);
+            return;
+        }
+        // お礼・相づち＝返信済みとみなす（返事はしない）
+        if (isSmallTalk($text)) { pendingDone($userId); return; }
+        notifyStaffOfManualMessage($userId, $text, $token, $staffEmail);
+    } elseif ($mtype === 'image' || $mtype === 'file') {
+        notifyStaffOfManualMessage($userId, $mtype === 'image' ? '［画像が届きました］' : '［ファイルが届きました］', $token, $staffEmail);
+    } else {
+        return; // スタンプ等は通知も返事もしない
+    }
+
+    // 受付の返事は24時間に1回だけ（続けて送られても毎回は返さない）。担当者対応中は返さない
+    if (humanModeActive($userId) || guideRecentlySent($userId)) return;
+    markGuideSent($userId);
+    replyMessages($replyToken, [textMsg(SIMPLE_ACK)], $token);
+}
+
+// =====================================================================
 //  イベント処理
 // =====================================================================
 foreach ($payload['events'] as $ev) {
@@ -507,6 +586,12 @@ foreach ($payload['events'] as $ev) {
     // ---- フォロー（友だち追加）：あいさつはOA機能に任せ、通知だけ出す ----
     if ($type === 'follow') {
         notifyStaffOfManualMessage($userId, '（友だち追加がありました）', $ACCESS_TOKEN, $STAFF_EMAIL, false);
+        continue;
+    }
+
+    // ---- 簡易受付モード（ウィザード・AI回答なし。案内1回＋スタッフ通知のみ）----
+    if (SIMPLE_MODE) {
+        handleSimpleMode($ev, $type, $replyToken, $userId, $ACCESS_TOKEN, $STAFF_EMAIL);
         continue;
     }
 
