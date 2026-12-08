@@ -22,6 +22,12 @@
     if (a) gtag('event', 'line_click', { page_path: location.pathname });
   });
 
+  // 主要ボタンのクリック計測（data-cta="hero_quote" など）
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-cta]');
+    if (a) gtag('event', 'cta_click', { cta: a.getAttribute('data-cta'), page_path: location.pathname });
+  });
+
   // フォーム送信計測（type別: sample=サンプル請求 / quote=法人見積もり / その他=問い合わせ）
   document.addEventListener('submit', function (e) {
     var f = e.target;

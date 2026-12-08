@@ -293,6 +293,25 @@
       gap: 14px;
       flex-wrap: wrap;
     }
+    /* 見積もりボタン（ファーストビューの主ボタン・全スライド共通） */
+    .hero-quote-btn {
+      flex-direction: column; gap: 2px; line-height: 1.3;
+      background: #e07b24; color: #fff; border-color: #e07b24;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .hero-quote-btn:hover { background: #c96a17; border-color: #c96a17; color: #fff; }
+    .hero-quote-btn .hq-main { font-size: 1.02rem; font-weight: 800; }
+    .hero-quote-btn .hq-sub { font-size: 0.72rem; font-weight: 600; opacity: 0.92; letter-spacing: 0.02em; }
+    @media (max-width: 640px) {
+      .hero-slide { padding: 64px 20px 76px; }
+      .hero-badge { margin-bottom: 12px; }
+      .hero-label { margin-bottom: 10px; }
+      .hero-title { margin-bottom: 14px; }
+      .hero-desc { font-size: 0.86rem; line-height: 1.75; margin-bottom: 20px; }
+      .hero-actions { gap: 10px; }
+      .hero-actions .btn-lg { width: 100%; padding: 12px 18px; font-size: 0.92rem; }
+      .hero-quote-btn .hq-main { font-size: 1rem; }
+    }
     .hero-price {
       display: inline-flex; align-items: center; gap: 8px;
       margin: -18px 0 22px; padding: 7px 14px; border-radius: 999px;
@@ -689,7 +708,8 @@
       <p class="hero-desc">木のぬくもりで、冬でも素足があたたか。夏はさらり。<br>素足で歩きたくなる、国産無垢桧の床。<br>全国の木材市場・取扱店を通じてお届けしています。</p>
       <a class="hero-price" href="products.html">桧フローリング・羽目板の価格表を見る →</a>
       <div class="hero-actions">
-        <a href="markets.html" class="btn btn-lg btn-pulse" style="background:#fff;color:var(--wood-dark);">お近くの取扱店を探す</a>
+        <a href="order.html" class="btn btn-lg btn-pulse hero-quote-btn" data-cta="hero_quote"><span class="hq-main">無料で見積もりを依頼する</span><span class="hq-sub">送料込みの金額をメールでお返しします</span></a>
+        <a href="markets.html" class="btn btn-lg" style="background:#fff;color:var(--wood-dark);">お近くの取扱店を探す</a>
         <a href="sample.html" class="btn btn-lg btn-outline" style="border-color:rgba(255,255,255,0.7);color:#fff;">無料サンプルで質感を確かめる</a>
       </div>
     </div>
@@ -705,7 +725,8 @@
       <h1 class="hero-title">桧一筋、半世紀以上。<br><em>一枚一枚、手で仕上げる。</em></h1>
       <p class="hero-desc">親子三代で受け継いだ、目利きと手仕事。<br>一枚ずつていねいにカンナをかけ、なめらかな肌ざわりに。<br>長く愛せる本物の国産無垢桧を、心を込めてお届けします。</p>
       <div class="hero-actions">
-        <a href="sample.html" class="btn btn-lg btn-pulse" style="background:#fff;color:var(--wood-dark);">無料サンプルを取り寄せる</a>
+        <a href="order.html" class="btn btn-lg btn-pulse hero-quote-btn" data-cta="hero_quote"><span class="hq-main">無料で見積もりを依頼する</span><span class="hq-sub">送料込みの金額をメールでお返しします</span></a>
+        <a href="sample.html" class="btn btn-lg" style="background:#fff;color:var(--wood-dark);">無料サンプルを取り寄せる</a>
         <a href="gallery.php" class="btn btn-lg btn-outline" style="border-color:rgba(255,255,255,0.7);color:#fff;">施工事例を見る</a>
       </div>
     </div>
@@ -721,7 +742,8 @@
       <h1 class="hero-title">製材から仕上げまで、<br><em>自社工場で。</em></h1>
       <p class="hero-desc">磐田の自社工場で、原板の厳選から天然乾燥・超仕上げまで一貫生産。<br>半世紀以上、桧一筋で培った品質をお届けします。<br>まずは無料サンプルで質感をお確かめください。</p>
       <div class="hero-actions">
-        <a href="sample.html" class="btn btn-lg btn-pulse" style="background:#fff;color:var(--wood-dark);">無料サンプルを請求</a>
+        <a href="order.html" class="btn btn-lg btn-pulse hero-quote-btn" data-cta="hero_quote"><span class="hq-main">無料で見積もりを依頼する</span><span class="hq-sub">送料込みの金額をメールでお返しします</span></a>
+        <a href="sample.html" class="btn btn-lg" style="background:#fff;color:var(--wood-dark);">無料サンプルを請求</a>
         <a href="gallery.php" class="btn btn-lg btn-outline" style="border-color:rgba(255,255,255,0.7);color:#fff;">施工事例を見る</a>
       </div>
     </div>
@@ -1496,7 +1518,7 @@
 
 <div id="site-footer"></div>
 
-<script src="js/components.js?v=29"></script>
+<script src="js/components.js?v=30"></script>
 
 <!-- ヒーローのレビューバッジ → お客様の声へスクロール（遅延読込のレイアウト伸長に追従して再整列） -->
 <script>
