@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
   <style>
     .shipping-layout {
       max-width: 760px;
@@ -413,14 +413,13 @@ const DANBALL = {
 };
 
 // ===== 改定2026 価格ロジック（運賃ツールと同一・products.htmlと共通データ）=====
-const SEINO_DISCOUNT = 0.90;   // 西濃標準表→実費
-const FUEL_SC_RATE = 0.028;    // 燃料サーチャージ
-const PRICE_MULT = 1.25;       // 全チャネル一律
+const SEINO_DISCOUNT = 0.90;
+const FUEL_SC_RATE = 0.028;
+const PRICE_MULT = 1.25;
 const QUOTE_ONLY_2M = ["北海道","沖縄"];  // 2m以上(西濃)は個別見積
-// 税込送料 = 実費×1.25 →税抜100円切上 →×1.1
 function ecPrice(sub) { return Math.round(Math.ceil(sub * PRICE_MULT / 100) * 100 * 1.1); }
 
-// 910mm → 佐川急便 160サイズ実費（税抜・1口=2束40枚まで）＋段ボール320円/口
+// 910mm → 佐川急便（1口=2束まで）
 const SAGAWA_160_COST = {
   "北海道":2120,
   "青森":1850,"岩手":1850,"秋田":1850,

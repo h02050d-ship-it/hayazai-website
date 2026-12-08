@@ -1590,15 +1590,25 @@ h1,h2,h3 { font-family: 'Noto Serif JP', Georgia, serif; line-height: 1.4; }
 }
 .flb-close:hover { color: #222; background: #f3f3f3; }
 
-@media (max-width: 480px) {
+/* スマホでは本文やボタンにかぶらないよう、丸いLINEアイコンだけにする */
+@media (max-width: 640px) {
   .floating-line-banner {
-    right: 10px;
-    bottom: 10px;
-    width: 82px;
-    border-radius: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    box-shadow: none;
   }
-  .flb-badge { font-size: 0.56rem; }
-  .flb-icon { width: 38px; height: 38px; margin-top: 8px; }
-  .flb-copy { font-size: 0.62rem; }
-  .flb-cta { font-size: 0.6rem; }
+  .flb-badge, .flb-copy, .flb-cta { display: none; }
+  .flb-icon {
+    margin: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+  .flb-icon svg { width: 32px; height: 32px; }
+  .flb-close { top: -6px; right: -6px; width: 20px; height: 20px; font-size: 0.75rem; }
 }

@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
 
   <!-- Schema.org: BreadcrumbList -->
   <script type="application/ld+json">
@@ -189,6 +189,34 @@
       color: #ccc;
     }
 
+
+    /* 等級の実物写真 */
+    .grade-photos { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:4px 0 8px; }
+    .grade-photo { margin:0; }
+    .grade-photo img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:6px; display:block; }
+    .grade-photo figcaption { font-size:0.78rem; color:var(--text-mid); line-height:1.6; margin-top:6px; }
+    .grade-photo figcaption strong { display:block; color:var(--wood-dark); font-size:0.9rem; }
+    .grade-photos-note { font-size:0.8rem; color:var(--text-light); margin:0 0 16px; }
+    /* 6畳の目安 */
+    .estimate-6jo { background:#faf5ef; border:1px solid #e8d8c4; border-radius:8px; padding:14px 18px; margin:0 0 18px; font-size:0.86rem; line-height:1.8; }
+    .estimate-6jo h4 { margin:0 0 6px; font-size:0.95rem; color:var(--wood-dark); }
+    .estimate-6jo ul { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:6px 12px; }
+    .estimate-6jo li strong { display:block; font-size:1.05rem; color:var(--wood-dark); font-variant-numeric:tabular-nums; }
+    .estimate-6jo .basis { font-size:0.74rem; color:var(--text-light); margin:8px 0 0; }
+    @media (max-width: 640px) {
+      .grade-photos { grid-template-columns:repeat(2,1fr); }
+      .estimate-6jo ul { grid-template-columns:repeat(2,1fr); }
+      /* 価格表はスマホで横スクロールさせず、長さごとのカードにする */
+      .price-section .cross-table { min-width:0; }
+      .price-section .cross-table thead { display:none; }
+      .price-section .cross-table, .price-section .cross-table tbody,
+      .price-section .cross-table tr, .price-section .cross-table td { display:block; width:100%; }
+      .price-section .cross-table tr { border:1px solid #e8d8c4; border-radius:8px; margin-bottom:12px; overflow:hidden; }
+      .price-section .cross-table td.td-length { border-right:none; border-bottom:2px solid #e8d8c4; font-size:0.95rem; }
+      .price-section .cross-table td[data-label] { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; text-align:right; border-bottom:1px solid #f1e8dc; }
+      .price-section .cross-table td[data-label]::before { content:attr(data-label); font-weight:600; color:var(--wood-dark); text-align:left; flex-shrink:0; }
+      .price-section .cross-table td[data-label]:last-child { border-bottom:none; }
+    }
     .oos-label {
       display: block;
       font-size: 0.68rem;
@@ -314,7 +342,7 @@
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
       <a href="markets.html" class="btn" style="background:var(--wood-dark);color:#fff;">取扱店一覧を見る →</a>
       <a href="sample.html" class="btn" style="background:#2e7d32;color:#fff;">🎁 無料サンプルを請求（送料も無料）</a>
-      <a href="contact.html" class="btn btn-outline">直接購入のご相談</a>
+      <a href="order.html" class="btn btn-outline">工場直送の見積もりを依頼</a>
     </div>
   </div>
 
@@ -322,6 +350,26 @@
   <section class="price-section">
     <h3 class="price-section-title">桧フローリング 12mm・15mm（幅108mm）</h3>
     <p class="price-section-sub">12mm（リフォーム・重ね張り向け）と15mm（定番厚）は同価格です。</p>
+    <div class="grade-photos">
+      <figure class="grade-photo">
+        <img src="images/grade/grade_setsuari.webp" alt="節有グレードの桧フローリング実物" loading="lazy" decoding="async">
+        <figcaption><strong>節有</strong>節が多く、木の表情を楽しめる。いちばん手頃</figcaption>
+      </figure>
+      <figure class="grade-photo">
+        <img src="images/grade/grade_kobushi.webp" alt="小節グレードの桧フローリング実物" loading="lazy" decoding="async">
+        <figcaption><strong>小節</strong>小さな節が点在。自然さと落ち着きのバランス型</figcaption>
+      </figure>
+      <figure class="grade-photo">
+        <img src="images/grade/grade_tokujosho.webp" alt="特上小グレードの桧フローリング実物" loading="lazy" decoding="async">
+        <figcaption><strong>特上小</strong>節がごく小さく少ない。すっきり上品な仕上がり</figcaption>
+      </figure>
+      <figure class="grade-photo">
+        <img src="images/grade/grade_musetsu.webp" alt="無節グレードの桧フローリング実物" loading="lazy" decoding="async">
+        <figcaption><strong>無節</strong>節のない最上級。木目だけの美しい面</figcaption>
+      </figure>
+    </div>
+    <p class="grade-photos-note">写真は実物です。節の出方は1枚ごとに違います。手に取って確かめたい方は<a href="sample.html">無料サンプル</a>をどうぞ。</p>
+    <div id="estimate-6jo" class="estimate-6jo"></div>
     <div class="cross-table-wrap">
       <table class="cross-table">
         <thead>
@@ -337,9 +385,9 @@
           </tr>
         </thead>
         <tbody id="tbl-flooring">
-        <tr><td class="td-length">2,000mm</td><td class="td-price">¥9,240<small>（税抜¥8,400）<br>8枚入（1枚 税抜¥1,050）</small></td><td class="td-price">¥11,660<small>（税抜¥10,600）<br>8枚入（1枚 税抜¥1,325）</small></td><td class="td-price">¥13,200<small>（税抜¥12,000）<br>8枚入（1枚 税抜¥1,500）</small></td><td class="td-price">¥19,360<small>（税抜¥17,600）<br>8枚入（1枚 税抜¥2,200）</small></td></tr>
-        <tr><td class="td-length">3,000mm</td><td class="td-price">¥19,360<small>（税抜¥17,600）<br>10枚入（1枚 税抜¥1,760）</small></td><td class="td-price">¥25,520<small>（税抜¥23,200）<br>10枚入（1枚 税抜¥2,320）</small></td><td class="td-price">¥36,300<small>（税抜¥33,000）<br>10枚入（1枚 税抜¥3,300）</small></td><td class="td-price">¥44,000<small>（税抜¥40,000）<br>10枚入（1枚 税抜¥4,000）</small></td></tr>
-        <tr><td class="td-length">4,000mm</td><td class="td-price">¥20,680<small>（税抜¥18,800）<br>8枚入（1枚 税抜¥2,350）</small></td><td class="td-price">¥26,400<small>（税抜¥24,000）<br>8枚入（1枚 税抜¥3,000）</small></td><td class="td-price">¥44,000<small>（税抜¥40,000）<br>8枚入（1枚 税抜¥5,000）</small></td><td class="td-price">¥52,800<small>（税抜¥48,000）<br>8枚入（1枚 税抜¥6,000）</small></td></tr>
+        <tr><td class="td-length">2,000mm</td><td class="td-price" data-label="節有">¥9,240<small>（税抜¥8,400）<br>8枚入（1枚 税抜¥1,050）</small></td><td class="td-price" data-label="小節">¥11,660<small>（税抜¥10,600）<br>8枚入（1枚 税抜¥1,325）</small></td><td class="td-price" data-label="特上小">¥13,200<small>（税抜¥12,000）<br>8枚入（1枚 税抜¥1,500）</small></td><td class="td-price" data-label="無節">¥19,360<small>（税抜¥17,600）<br>8枚入（1枚 税抜¥2,200）</small></td></tr>
+        <tr><td class="td-length">3,000mm</td><td class="td-price" data-label="節有">¥19,360<small>（税抜¥17,600）<br>10枚入（1枚 税抜¥1,760）</small></td><td class="td-price" data-label="小節">¥25,520<small>（税抜¥23,200）<br>10枚入（1枚 税抜¥2,320）</small></td><td class="td-price" data-label="特上小">¥36,300<small>（税抜¥33,000）<br>10枚入（1枚 税抜¥3,300）</small></td><td class="td-price" data-label="無節">¥44,000<small>（税抜¥40,000）<br>10枚入（1枚 税抜¥4,000）</small></td></tr>
+        <tr><td class="td-length">4,000mm</td><td class="td-price" data-label="節有">¥20,680<small>（税抜¥18,800）<br>8枚入（1枚 税抜¥2,350）</small></td><td class="td-price" data-label="小節">¥26,400<small>（税抜¥24,000）<br>8枚入（1枚 税抜¥3,000）</small></td><td class="td-price" data-label="特上小">¥44,000<small>（税抜¥40,000）<br>8枚入（1枚 税抜¥5,000）</small></td><td class="td-price" data-label="無節">¥52,800<small>（税抜¥48,000）<br>8枚入（1枚 税抜¥6,000）</small></td></tr>
       </tbody>
       </table>
     </div>
@@ -364,9 +412,9 @@
           </tr>
         </thead>
         <tbody id="tbl-panel">
-        <tr><td class="td-length">2,000mm</td><td class="td-price">¥9,240<small>（税抜¥8,400）<br>8枚入（1枚 税抜¥1,050）</small></td><td class="td-price">¥11,660<small>（税抜¥10,600）<br>8枚入（1枚 税抜¥1,325）</small></td><td class="td-price">¥13,200<small>（税抜¥12,000）<br>8枚入（1枚 税抜¥1,500）</small></td><td class="td-price">¥19,360<small>（税抜¥17,600）<br>8枚入（1枚 税抜¥2,200）</small></td></tr>
-        <tr><td class="td-length">3,000mm</td><td class="td-price">¥19,360<small>（税抜¥17,600）<br>10枚入（1枚 税抜¥1,760）</small></td><td class="td-price">¥25,520<small>（税抜¥23,200）<br>10枚入（1枚 税抜¥2,320）</small></td><td class="td-price">¥36,300<small>（税抜¥33,000）<br>10枚入（1枚 税抜¥3,300）</small></td><td class="td-price">¥44,000<small>（税抜¥40,000）<br>10枚入（1枚 税抜¥4,000）</small></td></tr>
-        <tr><td class="td-length">4,000mm</td><td class="td-price">¥20,680<small>（税抜¥18,800）<br>8枚入（1枚 税抜¥2,350）</small></td><td class="td-price">¥26,400<small>（税抜¥24,000）<br>8枚入（1枚 税抜¥3,000）</small></td><td class="td-price">¥44,000<small>（税抜¥40,000）<br>8枚入（1枚 税抜¥5,000）</small></td><td class="td-price">¥52,800<small>（税抜¥48,000）<br>8枚入（1枚 税抜¥6,000）</small></td></tr>
+        <tr><td class="td-length">2,000mm</td><td class="td-price" data-label="節有">¥9,240<small>（税抜¥8,400）<br>8枚入（1枚 税抜¥1,050）</small></td><td class="td-price" data-label="小節">¥11,660<small>（税抜¥10,600）<br>8枚入（1枚 税抜¥1,325）</small></td><td class="td-price" data-label="特上小">¥13,200<small>（税抜¥12,000）<br>8枚入（1枚 税抜¥1,500）</small></td><td class="td-price" data-label="無節">¥19,360<small>（税抜¥17,600）<br>8枚入（1枚 税抜¥2,200）</small></td></tr>
+        <tr><td class="td-length">3,000mm</td><td class="td-price" data-label="節有">¥19,360<small>（税抜¥17,600）<br>10枚入（1枚 税抜¥1,760）</small></td><td class="td-price" data-label="小節">¥25,520<small>（税抜¥23,200）<br>10枚入（1枚 税抜¥2,320）</small></td><td class="td-price" data-label="特上小">¥36,300<small>（税抜¥33,000）<br>10枚入（1枚 税抜¥3,300）</small></td><td class="td-price" data-label="無節">¥44,000<small>（税抜¥40,000）<br>10枚入（1枚 税抜¥4,000）</small></td></tr>
+        <tr><td class="td-length">4,000mm</td><td class="td-price" data-label="節有">¥20,680<small>（税抜¥18,800）<br>8枚入（1枚 税抜¥2,350）</small></td><td class="td-price" data-label="小節">¥26,400<small>（税抜¥24,000）<br>8枚入（1枚 税抜¥3,000）</small></td><td class="td-price" data-label="特上小">¥44,000<small>（税抜¥40,000）<br>8枚入（1枚 税抜¥5,000）</small></td><td class="td-price" data-label="無節">¥52,800<small>（税抜¥48,000）<br>8枚入（1枚 税抜¥6,000）</small></td></tr>
       </tbody>
       </table>
     </div>
@@ -442,7 +490,7 @@ const COLS = [
   { grade: 'A', quality: '無節',   bStart: false },
 ];
 
-// HP表示価格 = 市売価格（税抜/束）×2（2026-07-10改定）。フローリング・羽目板とも共通。
+// HP表示価格（税抜/束、2026-07-10改定）。フローリング・羽目板とも共通。
 // 列順は COLS と同じ [節有, 小節, 特上小, 無節]
 const HP_PRICE_EX = {
   1820: [8400, 10600, 12000, 17600],
@@ -487,14 +535,14 @@ function buildTbody(tbodyId, cats) {
       const ex = hpPriceEx(col.quality, len);
       const bCls = col.bStart ? ' td-b-start' : '';
       if (!p || ex == null) {
-        html += `<td class="td-none${bCls}">—</td>`;
+        html += `<td class="td-none${bCls}" data-label="${col.quality}">—</td>`;
       } else if (STOCK[p.id] === false) {
         const inc = hpPriceInc(ex);
-        html += `<td class="td-oos${bCls}">¥${inc.toLocaleString()}<span class="oos-label">在庫切れ・入荷未定</span><small>入荷通知をご希望の方は<br>LINE・お電話でご連絡ください</small></td>`;
+        html += `<td class="td-oos${bCls}" data-label="${col.quality}">¥${inc.toLocaleString()}<span class="oos-label">在庫切れ・入荷未定</span><small>入荷通知をご希望の方は<br>LINE・お電話でご連絡ください</small></td>`;
       } else {
         const inc = hpPriceInc(ex);
         const qty = HP_QTY[len] || p.qty;
-        html += `<td class="td-price${bCls}">¥${inc.toLocaleString()}<small>（税抜¥${ex.toLocaleString()}）<br>${qty}枚入（1枚 税抜¥${(ex / qty).toLocaleString()}）</small></td>`;
+        html += `<td class="td-price${bCls}" data-label="${col.quality}">¥${inc.toLocaleString()}<small>（税抜¥${ex.toLocaleString()}）<br>${qty}枚入（1枚 税抜¥${(ex / qty).toLocaleString()}）</small></td>`;
       }
     });
     html += '</tr>';
@@ -502,9 +550,29 @@ function buildTbody(tbodyId, cats) {
   tbody.innerHTML = html;
 }
 
+
+// ===== 6畳の目安（価格表の2,000mm行から計算。価格改定時も自動で追従）=====
+// 根拠：6畳＝約9.72㎡（1畳1.62㎡、シミュレーターと同じ）、ロス5%込み。
+//       2,000mm（実寸1,820mm）×幅108mm×8枚＝約1.57㎡/束 → 7束。
+function renderEstimate6jo() {
+  const el = document.getElementById('estimate-6jo');
+  if (!el) return;
+  const len = 1820, w = 0.108;
+  const perBundle = w * (len / 1000) * HP_QTY[len];
+  const m2 = 6 * 1.62;
+  const need = Math.ceil((m2 * 1.05) / perBundle);
+  const items = COLS.map(c => {
+    const inc = hpPriceInc(hpPriceEx(c.quality, len)) * need;
+    return `<li>${c.quality}<strong>約${(Math.round(inc / 1000) / 10).toFixed(1)}万円</strong></li>`;
+  }).join('');
+  el.innerHTML = `<h4>6畳の床なら、商品代はおよそこのくらい（税込・送料別）</h4>
+    <ul>${items}</ul>
+    <p class="basis">2,000mm×${need}束で計算（6畳＝約9.7㎡、1束8枚＝約${perBundle.toFixed(2)}㎡、カットのロス5%込み）。お部屋の形で変わるので、正確な数は<a href="simulator.html">必要量シミュレーター</a>でどうぞ。</p>`;
+}
 function renderPriceTables() {
   buildTbody('tbl-flooring', ['flooring15', 'flooring12']);
   buildTbody('tbl-panel',      ['panel']);
+  renderEstimate6jo();
 }
 
 // ===== 概算シミュレーター =====
@@ -562,13 +630,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ===== 運賃計算（改定2026・運賃ツールと同一ロジック）=====
 // ※以下の運賃定数は内蔵の初期値。ページ読込時に運賃ツール（fare-calculator）から最新値を取得して上書きする（単一ソース化）
-let FR_DISCOUNT = 0.90;      // 西濃標準表→実費
-let FR_FUEL_SC = 0.028;      // 燃料サーチャージ
-let FR_MULT = 1.25;          // 全チャネル一律
+let FR_DISCOUNT = 0.90;
+let FR_FUEL_SC = 0.028;
+let FR_MULT = 1.25;
 let FR_QUOTE_2M = ["北海道","沖縄"];  // 2m以上(西濃)は個別見積
 function frPrice(sub) { return Math.round(Math.ceil(sub * FR_MULT / 100) * 100 * 1.1); }
 
-// 910mm → 佐川急便 160サイズ実費（税抜・1口=2束40枚まで）＋段ボール320円/口
+// 910mm → 佐川急便（1口=2束まで）
 let FR_SAGAWA_160 = {
   "北海道":2120,
   "青森":1850,"岩手":1850,"秋田":1850,

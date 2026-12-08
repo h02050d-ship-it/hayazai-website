@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
   <style>
     .gallery-filter {
       display: flex;
@@ -296,6 +296,32 @@
 <script src="js/components.js?v=29"></script>
 <script>
 const GALLERY_ITEMS = [
+  // ===== フローリング（屋内） =====
+  {id:6, title:'廊下・洋室フローリング張り替え（施工前後）', cat:['flooring'],
+   img:'images/gallery/f_FA5.jpg', product:'フローリング 12×108×3000mm 小節 A級品',
+   location:'個人宅 廊下・洋室',
+   desc:'既存の暗い床材から桧フローリングへの張り替え。小節A級品で上品な木目が揃い、廊下が明るく生まれ変わりました。薄型12mmでリフォームにも対応。',
+   tags:['フローリング', '廊下', '小節', 'リフォーム']},
+  {id:7, title:'和室・縁側フローリング（猫も大満足）', cat:['flooring'],
+   img:'images/gallery/f_FA6.jpg', product:'フローリング 15×108×2000mm 節有 A級品',
+   location:'個人宅 和室・縁側',
+   desc:'縁側と和室に桧フローリングを施工。無垢材特有の柔らかさと温もりに猫も大満足。節有A級品の素朴な木目が和の空間に溶け込みます。',
+   tags:['フローリング', '和室', '縁側', '節有']},
+  {id:8, title:'ダイニング・キッチン 桧フローリング', cat:['flooring'],
+   img:'images/gallery/fl_A8_kitchen.jpg', product:'フローリング 15mm 小節 A級品',
+   location:'個人宅 ダイニング・キッチン',
+   desc:'ダイニング・キッチンに桧フローリング小節A級品を施工。節の少ない明るい木目で、キッチンまわりがすっきりとした印象に仕上がりました。',
+   tags:['フローリング', 'キッチン', '小節', '個人宅']},
+  {id:9, title:'フローリング施工事例（節有 A）', cat:['flooring'],
+   img:'images/gallery/f_FA3.jpg', product:'フローリング 15×108×4000mm 節有 A級品',
+   location:'個人宅',
+   desc:'節有A級品フローリングの施工事例。自然の節模様が空間に豊かな表情をもたらします。節の大きさや位置はひとつひとつ異なり、個性的な仕上がりに。',
+   tags:['フローリング', '節有', 'A級品']},
+  {id:10, title:'フローリング施工事例（節有 B）', cat:['flooring'],
+   img:'images/gallery/fl_B1_1.jpg', product:'フローリング 15×108×2000mm 節有 B級品',
+   location:'個人宅',
+   desc:'節有B級品フローリングの施工事例。豊富な節のある素朴な仕上がりで、コストを抑えながらも本物の桧の質感が楽しめます。',
+   tags:['フローリング', '節有', 'B級品']},
   // ===== 炉裏部屋（完成） =====
   {id:1, title:'炉裏部屋・羽目板腰板施工（完成）', cat:['panel'],
    img:'images/gallery/IMG00584_HDR.jpg', product:'羽目板 12mm',
@@ -325,32 +351,6 @@ const GALLERY_ITEMS = [
    desc:'桧フローリングデッキにキシラデコール塗装を施した施工前後の比較写真。塗装後は深みのある色合いになり、耐久性も格段に向上します。',
    tags:['フローリング', 'ウッドデッキ', '塗装', '屋外']},
 
-  // ===== フローリング（屋内） =====
-  {id:6, title:'廊下・洋室フローリング張り替え（施工前後）', cat:['flooring'],
-   img:'images/gallery/f_FA5.jpg', product:'フローリング 12×108×3000mm 小節 A級品',
-   location:'個人宅 廊下・洋室',
-   desc:'既存の暗い床材から桧フローリングへの張り替え。小節A級品で上品な木目が揃い、廊下が明るく生まれ変わりました。薄型12mmでリフォームにも対応。',
-   tags:['フローリング', '廊下', '小節', 'リフォーム']},
-  {id:7, title:'和室・縁側フローリング（猫も大満足）', cat:['flooring'],
-   img:'images/gallery/f_FA6.jpg', product:'フローリング 15×108×2000mm 節有 A級品',
-   location:'個人宅 和室・縁側',
-   desc:'縁側と和室に桧フローリングを施工。無垢材特有の柔らかさと温もりに猫も大満足。節有A級品の素朴な木目が和の空間に溶け込みます。',
-   tags:['フローリング', '和室', '縁側', '節有']},
-  {id:8, title:'ダイニング・キッチン 桧フローリング', cat:['flooring'],
-   img:'images/gallery/fl_A8_kitchen.jpg', product:'フローリング 15mm 小節 A級品',
-   location:'個人宅 ダイニング・キッチン',
-   desc:'ダイニング・キッチンに桧フローリング小節A級品を施工。節の少ない明るい木目で、キッチンまわりがすっきりとした印象に仕上がりました。',
-   tags:['フローリング', 'キッチン', '小節', '個人宅']},
-  {id:9, title:'フローリング施工事例（節有 A）', cat:['flooring'],
-   img:'images/gallery/f_FA3.jpg', product:'フローリング 15×108×4000mm 節有 A級品',
-   location:'個人宅',
-   desc:'節有A級品フローリングの施工事例。自然の節模様が空間に豊かな表情をもたらします。節の大きさや位置はひとつひとつ異なり、個性的な仕上がりに。',
-   tags:['フローリング', '節有', 'A級品']},
-  {id:10, title:'フローリング施工事例（節有 B）', cat:['flooring'],
-   img:'images/gallery/fl_B1_1.jpg', product:'フローリング 15×108×2000mm 節有 B級品',
-   location:'個人宅',
-   desc:'節有B級品フローリングの施工事例。豊富な節のある素朴な仕上がりで、コストを抑えながらも本物の桧の質感が楽しめます。',
-   tags:['フローリング', '節有', 'B級品']},
   // ===== サウナ =====
   {id:12, title:'プライベートサウナ・桧羽目板全面施工（完成）', cat:['panel', 'sauna'],
    img:'images/gallery/pa_A8_sauna_1.jpg', product:'羽目板 12mm 節有 A級品',
