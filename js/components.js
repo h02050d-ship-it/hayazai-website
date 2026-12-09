@@ -121,6 +121,7 @@ function renderFooter() {
             <li><a href="/products.html?cat=flooring12">桧フローリング 12mm</a></li>
             <li><a href="/products.html?cat=panel">桧羽目板</a></li>
             <li><a href="/sample.html">🎁 無料サンプル請求</a></li>
+            <li><a href="/fushi-jissun.html">🖨 節の大きさ 実寸大見本（印刷用）</a></li>
           </ul>
         </div>
         <div class="footer-nav">
