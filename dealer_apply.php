@@ -91,6 +91,15 @@ TEL：{$tel}
 {$note}
 EOT;
 
+// 自動投稿ボットはメールを一切送らず（相手への控えも送らない）ログだけ残す
+require_once __DIR__ . '/form_bot_guard.php';
+[$is_bot, $bot_reason] = hayazai_form_is_bot($_POST, $name, "{$company} {$name} {$address} {$note}");
+if ($is_bot) {
+    hayazai_form_log_blocked('新規取扱店のご相談', $bot_reason, $shop_body);
+    header('Location: dealer_apply_complete.html');
+    exit;
+}
+
 // 差出人は実在する info@hayazai.com（存在しない dealer-noreply@ 名義はGmailで
 // なりすまし扱いされ迷惑メールに入るため 2026-08 に変更）
 $headers_customer = "From: " . mb_encode_mimeheader(SHOP_NAME, 'UTF-8', 'B') . " <" . SHOP_EMAIL . ">";

@@ -119,6 +119,14 @@
   </p>
 
   <form class="af-form" action="market_apply.php" method="post">
+    <!-- ▼ スパム対策（人には見えない） -->
+    <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:0;height:0;overflow:hidden;" tabindex="-1">
+      <label>会社のホームページURL（このフィールドは空のままにしてください）
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </label>
+    </div>
+    <input type="hidden" name="hp_token" class="hp-token" value="">
+    <!-- ▲ スパム対策ここまで -->
     <div class="af-field">
       <label class="q">貴社名（市場・代理店名）<span class="req">必須</span></label>
       <input type="text" name="company" required placeholder="例）〇〇木材市売（株）〇〇営業所">
@@ -173,5 +181,6 @@
 <div id="site-footer"></div>
 
 <script src="js/components.js?v=31"></script>
+<script>document.querySelectorAll('.hp-token').forEach(function(t){ t.value = 'ok'; });</script>
 </body>
 </html>
