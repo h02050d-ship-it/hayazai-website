@@ -525,6 +525,25 @@ const SIMPLE_ACK =
   . "担当者が内容を確認し、営業時間内（平日8:00〜17:00）にこのトークでお返事します。\n"
   . "お急ぎの場合はお電話（0538-58-2395）もどうぞ。";
 
+const SIMPLE_PHOTO_ACK =
+    "写真をお送りいただき、ありがとうございます📷\n"
+  . "続けて何枚でもお送りください。\n"
+  . "届いた写真は担当者が確認し、営業時間内（平日8:00〜17:00）にこのトークでご連絡します。";
+// 写真・動画の連続受信（最後の受信から30分以内なら同じまとまり）
+const PHOTO_BURST_SEC = 1800;
+function photoBurstPath(string $userId): string {
+    return stateDir() . '/photoburst_' . safeId($userId) . '.txt';
+}
+function photoBurstActive(string $userId): bool {
+    $p = photoBurstPath($userId);
+    if (!is_file($p)) return false;
+    $t = (int)trim((string)@file_get_contents($p));
+    return $t > 0 && (time() - $t) < PHOTO_BURST_SEC;
+}
+function markPhotoBurst(string $userId): void {
+    @file_put_contents(photoBurstPath($userId), (string)time());
+}
+
 function handleSimpleMode(array $ev, string $type, string $replyToken, string $userId, string $token, string $staffEmail): void {
     // 旧ウィザードの途中状態が残っていたら捨てる
     clearState($userId);
@@ -562,8 +581,18 @@ function handleSimpleMode(array $ev, string $type, string $replyToken, string $u
         // お礼・相づち＝返信済みとみなす（返事はしない）
         if (isSmallTalk($text)) { pendingDone($userId); return; }
         notifyStaffOfManualMessage($userId, $text, $token, $staffEmail);
-    } elseif ($mtype === 'image' || $mtype === 'file') {
-        notifyStaffOfManualMessage($userId, $mtype === 'image' ? '［画像が届きました］' : '［ファイルが届きました］', $token, $staffEmail);
+    } elseif ($mtype === 'image' || $mtype === 'video' || $mtype === 'file') {
+        // 施工写真などを何枚も続けて送られた時、1枚ごとに通知・返事が出ないよう
+        // 「続けて届いている間（最後の受信から30分）」は通知も返事も最初の1回だけ（2026-12-11）
+        $inBurst = photoBurstActive($userId);
+        markPhotoBurst($userId);
+        if ($inBurst) return;
+        $label = ['image' => '画像', 'video' => '動画', 'file' => 'ファイル'][$mtype];
+        notifyStaffOfManualMessage($userId, '［' . $label . 'が届きました］（続けて届いた分はまとめてこの1通）', $token, $staffEmail);
+        if (humanModeActive($userId)) return;
+        markGuideSent($userId); // 写真の後の「以上です」等に、別の受付文を重ねて返さない
+        replyMessages($replyToken, [textMsg(SIMPLE_PHOTO_ACK)], $token);
+        return;
     } else {
         return; // スタンプ等は通知も返事もしない
     }
