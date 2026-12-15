@@ -22,6 +22,12 @@
     if (a) gtag('event', 'line_click', { page_path: location.pathname });
   });
 
+  // 電話番号タップ計測（広告の成果として数える）
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) gtag('event', 'tel_click', { page_path: location.pathname });
+  });
+
   // 主要ボタンのクリック計測（data-cta="hero_quote" など）
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-cta]');
@@ -34,7 +40,9 @@
     if (!f || f.tagName !== 'FORM') return;
     var typeInput = f.querySelector('input[name="type"], select[name="type"]');
     var type = (typeInput && typeInput.value) || 'contact';
-    var eventName = type === 'sample' ? 'sample_request'
+    var isOrder = f.id === 'order-form' || /order\.php/.test(f.getAttribute('action') || '');
+    var eventName = isOrder ? 'order_submit'
+                  : type === 'sample' ? 'sample_request'
                   : type === 'quote'  ? 'quote_request'
                   : 'contact_submit';
     gtag('event', eventName, { page_path: location.pathname });
