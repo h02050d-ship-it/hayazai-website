@@ -49,10 +49,13 @@ function renderHeader() {
   const html = `
   <header class="site-header">
     <div class="header-inner">
-      <a href="/" class="site-logo" aria-label="林材木店 トップへ">
-        <span class="logo-name">林材木店</span>
-        <span class="logo-bar" aria-hidden="true"></span>
-        <span class="logo-tag">無垢桧フローリング・羽目板専門</span>
+      <a href="/" class="site-logo" aria-label="桧といえば 林材木店 トップへ">
+        <span class="logo-bubble" aria-hidden="true">桧といえば<b>！</b></span>
+        <span class="logo-stack">
+          <span class="logo-name">林材木店</span>
+          <span class="logo-bar" aria-hidden="true"></span>
+          <span class="logo-tag">無垢桧フローリング・羽目板専門</span>
+        </span>
       </a>
       <nav class="header-nav">
         <a href="/products.html">商品一覧</a>
@@ -60,13 +63,15 @@ function renderHeader() {
         <a href="/gallery.html">施工事例</a>
         <a href="/faq.html">お悩み解決</a>
         <a href="/blog.html">ブログ</a>
-        <a href="/order.html">お見積もり</a>
-        <a href="/contact.html">お問い合わせ</a>
-        <a href="https://line.me/R/ti/p/@352ngeni" target="_blank" rel="noopener" class="nav-line-link" aria-label="LINEで相談">
+        <span class="nav-pills">
+        <a href="/order.html" class="nav-pill nav-pill-quote">お見積もり</a>
+        <a href="/contact.html" class="nav-pill nav-pill-contact">お問い合わせ</a>
+        <a href="https://line.me/R/ti/p/@352ngeni" target="_blank" rel="noopener" class="nav-pill nav-line-link" aria-label="LINEで相談">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.76 2 11.4c0 2.93 1.97 5.5 4.94 6.96-.18 1.05-.71 3-.81 3.47-.12.59.22.59.46.43.19-.12 3.04-2.07 4.27-2.92.37.05.74.07 1.14.07 5.52 0 10-3.76 10-8.4S17.52 3 12 3z"/></svg>
           LINEで相談
         </a>
-        <a href="/sample.html" class="nav-sample-link">無料サンプル</a>
+        <a href="/sample.html" class="nav-pill nav-sample-link">無料サンプル</a>
+        </span>
       </nav>
       <div class="header-actions">
         <button class="hamburger" id="hamburger" aria-label="メニューを開く">
@@ -95,6 +100,16 @@ function renderHeader() {
   const el = document.getElementById('site-header');
   if (el) el.outerHTML = html;
   else document.body.insertAdjacentHTML('afterbegin', html);
+  // ≡メニュー開閉（cart.js を読まないページ＝トップ等でも動くようにここで結ぶ）
+  const hb = document.getElementById('hamburger');
+  const mn = document.getElementById('mobile-nav');
+  const mc = document.getElementById('mobile-close');
+  if (hb && mn && !hb.dataset.bound) {
+    hb.dataset.bound = '1';
+    hb.addEventListener('click', () => mn.classList.add('open'));
+    if (mc) mc.addEventListener('click', () => mn.classList.remove('open'));
+    mn.addEventListener('click', e => { if (e.target === mn) mn.classList.remove('open'); });
+  }
 }
 
 function renderFooter() {

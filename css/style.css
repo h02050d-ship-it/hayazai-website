@@ -105,6 +105,57 @@ h1,h2,h3 { font-family: 'Noto Serif JP', Georgia, serif; line-height: 1.4; }
   line-height: 1.1;
 }
 .site-logo:hover { opacity: .75; }
+.site-logo { flex-direction: row; gap: 14px; }
+.site-logo .logo-stack { display: inline-flex; flex-direction: column; align-items: center; }
+
+/* 吹き出し「桧といえば！」→ 林材木店 */
+.site-logo .logo-bubble {
+  position: relative;
+  display: inline-block;
+  padding: 5px 11px 6px;
+  background: #fffaf0;
+  border: 2px solid var(--wood-dark);
+  border-radius: 999px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--wood-dark);
+  transform: rotate(-6deg) translateY(-3px);
+  box-shadow: 2px 2px 0 rgba(61,43,31,0.18);
+  animation: logoBubblePop .6s cubic-bezier(.3,1.6,.5,1) .3s both;
+}
+.site-logo .logo-bubble b { color: #e07b1a; font-weight: 900; margin-left: 1px; }
+.site-logo .logo-bubble::before,
+.site-logo .logo-bubble::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  border-style: solid;
+}
+.site-logo .logo-bubble::before {
+  right: -11px;
+  margin-top: -2px;
+  border-width: 6px 0 6px 11px;
+  border-color: transparent transparent transparent var(--wood-dark);
+  transform: rotate(14deg);
+}
+.site-logo .logo-bubble::after {
+  right: -7px;
+  margin-top: -1px;
+  border-width: 4px 0 4px 8px;
+  border-color: transparent transparent transparent #fffaf0;
+  transform: rotate(14deg);
+}
+@keyframes logoBubblePop {
+  0%   { opacity: 0; transform: rotate(-6deg) translateY(-3px) scale(.4); }
+  100% { opacity: 1; transform: rotate(-6deg) translateY(-3px) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .site-logo .logo-bubble { animation: none; } }
+@media (max-width: 480px) {
+  .site-logo { gap: 10px; }
+  .site-logo .logo-bubble { font-size: 0.62rem; padding: 4px 8px 5px; border-width: 1.5px; }
+}
 
 .site-logo .logo-name {
   font-family: 'Noto Serif JP', serif;
@@ -1484,6 +1535,37 @@ h1,h2,h3 { font-family: 'Noto Serif JP', Georgia, serif; line-height: 1.4; }
   transition: background 0.2s;
 }
 .nav-line-link:hover { background: #04a247; }
+
+/* ===== NAV 右側の丸ボタン4つ（見積・問い合わせ・LINE・サンプル） ===== */
+.header-nav .nav-pills { display: inline-flex; align-items: center; gap: 8px; }
+.site-header .header-inner { max-width: 1240px; padding: 0 28px; }
+.header-nav { gap: 20px; }
+/* 幅が足りない時は文字リンクをメニュー(≡)へ逃がし、丸ボタン4つは残す */
+@media (min-width: 769px) and (max-width: 1239px) {
+  .header-nav { justify-content: flex-end; }
+  .header-nav > a { display: none; }
+  .hamburger { display: flex; }
+}
+@media (min-width: 769px) and (max-width: 900px) {
+  .header-nav .nav-pills { gap: 6px; }
+  .header-nav .nav-pill { padding: 5px 10px; font-size: 0.74rem; }
+}
+.header-nav .nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.header-nav .nav-pill-quote { background: #e07b24; color: #fff !important; }
+.header-nav .nav-pill-quote:hover { background: #c96a17; }
+.header-nav .nav-pill-contact { background: #fff; border-color: var(--wood-dark); color: var(--wood-dark) !important; }
+.header-nav .nav-pill-contact:hover { background: var(--wood-dark); color: #fff !important; }
 
 /* モバイルナビ LINEリンク */
 .mobile-line-link {
