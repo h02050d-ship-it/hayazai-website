@@ -108,35 +108,23 @@ h1,h2,h3 { font-family: 'Noto Serif JP', Georgia, serif; line-height: 1.4; }
 .site-logo { flex-direction: row; gap: 14px; }
 .site-logo .logo-stack { display: inline-flex; flex-direction: column; align-items: center; }
 
-/* 吹き出し「桧といえば！」→ 林材木店（桧色。形は components.js の SVG） */
-.site-logo { gap: 6px; }
-.site-logo .logo-bubble {
-  flex-shrink: 0;
-  overflow: visible;
-  margin-right: -18px; /* しっぽの先を店名のすぐ横まで伸ばす */
-  transform: rotate(-4deg);
-  animation: logoBubblePop .6s cubic-bezier(.3,1.6,.5,1) .3s both;
-}
-.site-logo .logo-bubble path { fill: #fbeccb; stroke: #b4875a; stroke-width: 1.8; stroke-linejoin: round; }
-.site-logo .logo-bubble text {
+/* 店名の前の添え書き「桧といえば、」→ 林材木店 */
+.site-logo { gap: 16px; }
+.site-logo .logo-lead {
   font-family: 'Noto Serif JP', serif;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  fill: #4a3020;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-right: -0.5em; /* 読点のうしろの余白を詰める */
+  color: #8a5a34;
 }
-.site-logo .logo-bubble tspan { fill: #e07b24; }
-@keyframes logoBubblePop {
-  0%   { opacity: 0; transform: rotate(-4deg) scale(.4); }
-  100% { opacity: 1; transform: rotate(-4deg) scale(1); }
-}
-@media (prefers-reduced-motion: reduce) { .site-logo .logo-bubble { animation: none; } }
 @media (max-width: 480px) {
-  .site-logo { gap: 4px; }
-  .site-logo .logo-bubble { width: 108px; height: 27px; margin-right: -14px; }
+  .site-logo { gap: 12px; }
+  .site-logo .logo-lead { font-size: 12.5px; letter-spacing: 0.08em; }
 }
 @media (max-width: 350px) {
-  .site-logo .logo-bubble { width: 92px; height: 23px; }
+  .site-logo { gap: 8px; }
+  .site-logo .logo-lead { font-size: 11px; letter-spacing: 0.04em; }
 }
 
 .site-logo .logo-name {

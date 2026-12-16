@@ -58,7 +58,7 @@ function renderHeader() {
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="site-logo" aria-label="桧といえば 林材木店 トップへ">
-        <svg class="logo-bubble" viewBox="0 0 142 36" width="142" height="36" aria-hidden="true" focusable="false"><path d="M18 2H99C107 2 112.5 6.3 114.4 12C122 13.8 131 13.2 140 10C134 17 124 21.8 114.8 21.6C113 28.8 107 34 99 34H18A16 16 0 0 1 18 2Z"/><text x="62" y="23" text-anchor="middle">桧といえば<tspan>！</tspan></text></svg>
+        <span class="logo-lead" aria-hidden="true">桧といえば、</span>
         <span class="logo-stack">
           <span class="logo-name">林材木店</span>
           <span class="logo-bar" aria-hidden="true"></span>
