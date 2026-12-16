@@ -93,15 +93,19 @@
     /* ===== HERO SLIDESHOW ===== */
     .hero {
       position: relative;
-      min-height: 92vh;
+      display: grid;         /* 3枚を同じマスに重ねる＝文字が多い時は画像のほうが伸びる */
+      /* 画面の高さ − ヘッダー69px − 実績カウンター約106px ＝ 最初の画面に実績まで入る */
+      min-height: clamp(440px, calc(100vh - 175px), 760px);
+      min-height: clamp(440px, calc(100svh - 175px), 760px);
       overflow: hidden;
     }
     .hero-slide {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      grid-area: 1 / 1;
+      min-width: 0;
       display: flex;
       align-items: center;
-      padding: 80px 40px;
+      padding: 24px 40px 44px;
       opacity: 1;            /* 各スライドは不透明。重なり順(z-index)で見せる＝白が透けない */
       visibility: hidden;
       z-index: 0;
@@ -217,6 +221,9 @@
     .hero-arrow:hover { background: rgba(0,0,0,0.55); }
     .hero-arrow.prev-btn { left: 16px; }
     .hero-arrow.next-btn { right: 16px; }
+    @media (max-width: 1000px) {
+      .hero-arrow { top: auto; bottom: 5px; transform: none; }   /* 文字やボタンに重ならないよう下端へ */
+    }
     @media (max-width: 640px) {
       .hero-arrow { width: 34px; height: 34px; font-size: 1rem; }
       .hero-arrow.prev-btn { left: 8px; }
@@ -268,7 +275,7 @@
 
     .hero-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-size: clamp(2rem, min(5vw, 6.4vh), 3.4rem);
       color: #fff;
       font-weight: 700;
       line-height: 1.35;
@@ -307,15 +314,21 @@
     .hero-ask a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 6px 2px; }
     .hero-ask span { margin: 0 6px; opacity: 0.6; }
     @media (max-width: 640px) {
-      .hero-slide { padding: 64px 20px 76px; }
+      .hero-slide { padding: 20px 20px 44px; }
       .hero-badge { margin-bottom: 12px; }
-      .hero-label { margin-bottom: 10px; }
-      .hero-title { margin-bottom: 14px; }
+      .hero-title { margin-bottom: 12px; line-height: 1.3; }
       .hero-desc { font-size: 0.86rem; line-height: 1.75; margin-bottom: 20px; }
       .hero-actions { gap: 10px; }
       .hero-quote-wrap { width: 100%; gap: 4px; }
       .hero-actions .btn-lg { width: 100%; padding: 12px 18px; font-size: 0.92rem; }
       .hero-quote-btn .hq-main { font-size: 1rem; }
+      /* スマホ：下の2つのボタンは横並びにして、実績カウンターまで1画面に */
+      .hero-actions > .btn-lg { flex: 1 1 0; width: auto; min-width: 0; padding: 9px 8px; font-size: 0.8rem; line-height: 1.4; white-space: normal; text-wrap: balance; text-align: center; justify-content: center; }
+      .hero-ask { font-size: 0.74rem; white-space: nowrap; }
+      .hero-ask span { margin: 0 2px; }
+      .hero-label { display: none; }
+      .hero-dots { bottom: 16px; }
+      .hero-scroll, .hero-brand { display: none; }
     }
     .hero-price {
       display: inline-flex; align-items: center; gap: 8px;
@@ -323,6 +336,21 @@
       background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.45);
       color: #fff; font-size: 0.82rem; text-decoration: none; letter-spacing: 0.02em;
       backdrop-filter: blur(3px);
+    }
+    /* 横長の画面で高さが足りない時は、文字の間隔を詰めて実績カウンターまで見せる */
+    @media (min-width: 641px) and (max-height: 900px) {
+      .hero-badge { margin-bottom: 12px; }
+      .hero-label { margin-bottom: 10px; }
+      .hero-title { margin-bottom: 14px; line-height: 1.3; }
+      .hero-desc { margin-bottom: 20px; line-height: 1.75; }
+      .hero-price { margin: -6px 0 14px; }
+      .hero-dots { bottom: 16px; }
+      .hero-brand { bottom: 36px; }
+      .hero-scroll { display: none; }
+    }
+    @media (min-width: 641px) and (max-height: 700px) {
+      .hero-label { display: none; }
+      .hero-slide { padding: 16px 40px 36px; }
     }
     .hero-price b { font-size: 0.98rem; }
     .hero-price:hover { background: rgba(255,255,255,0.24); }
@@ -408,7 +436,7 @@
     }
 
     .stat-item {
-      padding: 28px 20px;
+      padding: 20px 20px;
       border-right: 1px solid rgba(255,255,255,0.1);
     }
 
@@ -677,11 +705,12 @@
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
-      .hero { min-height: 80vh; padding: 60px 20px; }
-      .stats-inner { grid-template-columns: repeat(2, 1fr); padding: 0 16px; }
-      .stat-item:nth-child(2) { border-right: none; }
-      .stat-num { font-size: 1.6rem; }
-      .stat-item { padding: 22px 8px; }
+      .hero { min-height: 0; }
+      .stats-inner { padding: 0 6px; }
+      .stat-num { font-size: clamp(1.05rem, 5vw, 1.6rem); }
+      .stat-num sub { font-size: 0.62rem; }
+      .stat-item { padding: 12px 4px; }
+      .stat-label { font-size: 0.62rem; letter-spacing: 0; line-height: 1.4; margin-top: 2px; }
       .features-grid { grid-template-columns: 1fr; gap: 16px; }
       .grade-grid { grid-template-columns: repeat(2, 1fr); }
       .reviews-grid { grid-template-columns: 1fr; }
