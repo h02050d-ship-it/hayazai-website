@@ -113,6 +113,7 @@ h1,h2,h3 { font-family: 'Noto Serif JP', Georgia, serif; line-height: 1.4; }
 .site-logo .logo-bubble {
   flex-shrink: 0;
   overflow: visible;
+  margin-right: -18px; /* しっぽの先を店名のすぐ横まで伸ばす */
   transform: rotate(-4deg);
   animation: logoBubblePop .6s cubic-bezier(.3,1.6,.5,1) .3s both;
 }
@@ -132,10 +133,10 @@ h1,h2,h3 { font-family: 'Noto Serif JP', Georgia, serif; line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) { .site-logo .logo-bubble { animation: none; } }
 @media (max-width: 480px) {
   .site-logo { gap: 4px; }
-  .site-logo .logo-bubble { width: 101px; height: 29px; }
+  .site-logo .logo-bubble { width: 108px; height: 27px; margin-right: -14px; }
 }
 @media (max-width: 350px) {
-  .site-logo .logo-bubble { width: 84px; height: 24px; }
+  .site-logo .logo-bubble { width: 92px; height: 23px; }
 }
 
 .site-logo .logo-name {
