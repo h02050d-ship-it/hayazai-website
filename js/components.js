@@ -58,9 +58,8 @@ function renderHeader() {
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="site-logo" aria-label="桧といえば 林材木店 トップへ">
-        <span class="logo-lead" aria-hidden="true">桧といえば、</span>
         <span class="logo-stack">
-          <span class="logo-name">林材木店</span>
+          <span class="logo-top"><span class="logo-lead">桧といえば、</span><span class="logo-name">林材木店</span></span>
           <span class="logo-bar" aria-hidden="true"></span>
           <span class="logo-tag">無垢桧フローリング・羽目板専門</span>
         </span>

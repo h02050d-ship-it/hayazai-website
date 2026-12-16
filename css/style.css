@@ -108,23 +108,22 @@ h1,h2,h3 { font-family: 'Noto Serif JP', Georgia, serif; line-height: 1.4; }
 .site-logo { flex-direction: row; gap: 14px; }
 .site-logo .logo-stack { display: inline-flex; flex-direction: column; align-items: center; }
 
-/* 店名の前の添え書き「桧といえば、」→ 林材木店 */
-.site-logo { gap: 16px; }
+/* 「桧といえば、林材木店」を1行にまとめ、木の線と説明を全体の下に通す */
+.site-logo .logo-top { display: inline-flex; align-items: baseline; white-space: nowrap; }
 .site-logo .logo-lead {
   font-family: 'Noto Serif JP', serif;
-  font-size: 15px;
+  font-size: 0.92rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  margin-right: -0.5em; /* 読点のうしろの余白を詰める */
+  letter-spacing: 0.08em;
+  margin-right: -0.05em; /* 読点のうしろの余白を詰める */
   color: #8a5a34;
 }
+.site-logo .logo-top .logo-name { letter-spacing: 0.2em; margin-right: -0.2em; }
+.site-logo .logo-stack .logo-tag { letter-spacing: 0.26em; margin-right: -0.26em; }
 @media (max-width: 480px) {
-  .site-logo { gap: 12px; }
-  .site-logo .logo-lead { font-size: 12.5px; letter-spacing: 0.08em; }
-}
-@media (max-width: 350px) {
-  .site-logo { gap: 8px; }
-  .site-logo .logo-lead { font-size: 11px; letter-spacing: 0.04em; }
+  .site-logo .logo-lead { font-size: 0.8rem; }
+  .site-logo .logo-top .logo-name { font-size: 1.04rem; letter-spacing: 0.16em; margin-right: -0.16em; }
+  .site-logo .logo-stack .logo-tag { letter-spacing: 0.24em; margin-right: -0.24em; }
 }
 
 .site-logo .logo-name {
