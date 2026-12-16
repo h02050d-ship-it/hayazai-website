@@ -42,7 +42,7 @@
     .dy-steps > li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: #cfe0cf; }
     .dy-steps h3 { font-size: 1.08rem; color: var(--wood-dark); margin: 8px 0 4px; }
     .dy-steps p { margin: 0; }
-    .dy-loop { background: #f2f8f1; border-radius: 8px; padding: 10px 14px; margin-top: 10px !important; font-weight: 700; color: var(--green-dark); }
+    .dy-loop { background: #f2f8f1; border-radius: 8px; padding: 10px 14px; margin-top: 10px !important; align-self: start; font-weight: 700; color: var(--green-dark); }
     .dy-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .dy-tools > div { background: #fff; border: 1px solid #e8ddd0; border-radius: 10px; padding: 18px 20px; }
     .dy-tools h3 { font-size: 1rem; color: var(--wood-dark); margin: 0 0 6px; }
@@ -70,6 +70,39 @@
       .dy-help { padding: 22px 18px; }
       .dy-help .btns a { width: 100%; text-align: center; box-sizing: border-box; }
     }
+    .dy-steps > li > div { display: grid; grid-template-columns: 1fr 300px; grid-template-rows: auto auto 1fr; column-gap: 24px; }
+    .dy-steps > li > div > :not(figure) { grid-column: 1; }
+    .dy-steps figure { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: start; background: #fff; border: 1px solid #e8ddd0; border-radius: 10px; overflow: hidden; }
+    .dy-steps figure img { display: block; width: 100%; height: auto; }
+    .dy-steps figcaption { background: var(--wood-pale); color: var(--wood-dark); font-size: .82rem; font-weight: 700; text-align: center; padding: 7px 8px; line-height: 1.5; }
+    .dy-ex .nw { display: inline; white-space: nowrap; font-size: inherit; color: inherit; }
+    .dy-ex em { display: block; font-style: normal; font-weight: 500; font-size: .76rem; color: var(--text-mid); margin-top: 2px; }
+    .dy-tools .dy-shop { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; }
+    .dy-shop b { font-size: .76rem; color: var(--wood-dark); flex: 0 0 auto; }
+    .dy-shop a { flex: 1; text-align: center; font-size: .76rem; font-weight: 700; padding: 8px 4px; border-radius: 6px; text-decoration: none; background: #fff; line-height: 1.4; white-space: nowrap; }
+    .dy-shop .az { color: #8a5200; border: 1.5px solid #e0a04a; }
+    .dy-shop .rk { color: #b3001b; border: 1.5px solid #d9697a; }
+    .dy li a, .dy-help p a { color: var(--green-mid); font-weight: 700; }
+    .dy-pro { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .dy-pro > div { display: flex; flex-direction: column; background: #fff; border: 1px solid #e8ddd0; border-radius: 10px; padding: 18px 20px; }
+    .dy-pro p { margin: 0 0 10px; font-size: .88rem; line-height: 1.85; }
+    .dy-pro .who { align-self: flex-start; font-size: .78rem; font-weight: 700; color: var(--green-dark); background: #e8f5e9; border-radius: 6px; padding: 4px 10px; margin: 0 0 8px; line-height: 1.6; }
+    .dy-pro h3 { font-size: 1.08rem; color: var(--wood-dark); margin: 0 0 4px; }
+    .dy-pro .yen { margin-top: auto; background: var(--wood-pale); border-radius: 8px; padding: 10px 14px; color: var(--wood-dark); }
+    .dy-pro .yen span { display: block; font-size: .74rem; color: var(--wood-mid); }
+    .dy-pro .yen b { font-size: 1.04rem; color: #a8481a; }
+    .dy-pro > div > a { display: block; text-align: center; border: 1.5px solid var(--green-mid); color: var(--green-mid); border-radius: 8px; padding: 10px; font-weight: 700; font-size: .86rem; text-decoration: none; }
+    .dy-pro > div > a:hover, .dy-shop a:hover { background: var(--wood-cream); }
+    @media (max-width: 720px) {
+      .dy-steps > li { grid-template-columns: 36px 1fr; gap: 0 12px; }
+      .dy-steps > li::before { width: 36px; height: 36px; font-size: 1rem; }
+      .dy-steps > li:not(:last-child)::after { left: 17px; top: 36px; }
+      .dy-steps h3 { margin: 4px 0 8px; }
+      .dy-steps > li > div { display: block; }
+      .dy-steps figure { margin: 0 0 10px; }
+      .dy-pro { grid-template-columns: 1fr; }
+      .dy-shop a { padding: 11px 4px; font-size: .84rem; }
+    }
   </style>
 </head>
 <body>
@@ -79,7 +112,7 @@
   <span class="dy-cat">DIYの方へ</span>
   <h1>桧フローリングの張り方ガイド</h1>
   <p class="dy-lead">無垢の桧は、湿気を吸ったり吐いたりして伸び縮みする天然の木です。<br>少しのコツを知っておくだけで、仕上がりと持ちが大きく変わります。開封から仕上げまでを、9つの手順にまとめました。</p>
-  <nav class="dy-toc" aria-label="目次"><a href="#steps">張り方の手順</a><a href="#tools">道具と材料の選び方</a><a href="#wood">天然の木の特徴</a><a href="#help">困ったときは</a></nav>
+  <nav class="dy-toc" aria-label="目次"><a href="#steps">張り方の手順</a><a href="#tools">道具と材料の選び方</a><a href="#wood">天然の木の特徴</a><a href="#pro">プロに相談する</a><a href="#help">困ったときは</a></nav>
 
   <div class="dy-warn"><b>はじめにご確認ください</b>
     <ul><li>当店の桧フローリングは床暖房に対応していないため、<b>床暖房の上には使用できません</b>。</li>
@@ -102,33 +135,47 @@
   </figure>
 
   <ol class="dy-steps">
-    <li><div><h3>確認する</h3><p>枚数・長さ・表面・実（さね）の割れを、張る前にご確認ください。初期不良や配送中の破損は、<strong>受け取りから7日以内</strong>にご連絡いただければ、交換または返金で対応いたします。</p></div></li>
-    <li><div><h3>なじませる</h3><p>梱包を開けて、<strong>張る部屋に2〜3日以上（できれば1週間ほど）</strong>広げて置きます。すぐに張ると、あとからすき間や反りが出やすくなります。直射日光、エアコンの風、湿気の多い場所は避けてください。</p></div></li>
-    <li><div><h3>仮に並べる</h3><p>色合いや節のバランスを見て、張る順番を決めます。気になる板は、端の切り使いや目立たない場所に回すときれいに仕上がります。</p></div></li>
-    <li><div><h3>下地を整える</h3><p>きしみや傾きがないかを確かめ、ゴミやほこりを掃除機で取ります。</p></div></li>
-    <li><div><h3>接着剤を塗る</h3><p>張る板の<strong>裏面</strong>に、板の長さ方向へ3本、筋状に塗ります。<strong>実の部分には付けないでください</strong>。板が動けなくなり、床鳴りや突き上げの原因になります。</p></div></li>
-    <li><div><h3>板を置く</h3><p>実の<strong>出っ張りを部屋側（壁とは逆側）</strong>に向けます。1列目は<strong>壁から5〜10mm</strong>あけます。2列目からは当て木で軽くたたいてはめ、スペーサーで<strong>板の間を約0.3mm</strong>（冬はやや広め）あけます。</p></div></li>
-    <li><div><h3>釘を打つ</h3><p>接着剤が固まる前に、<strong>出っ張りの付け根に斜め45度</strong>で、約30cmおきに打ちます。頭が出ないように沈めると、次の板で隠れて表からは見えません。</p><p class="dy-loop">このあと、5〜7を1列ごとにくり返します。</p></div></li>
-    <li><div><h3>最後の列を張る</h3><p>残りの幅を数か所で測って板を切り、壁ぎわを5〜10mmあけて接着剤で固定します。壁はまっすぐとは限らないので、1か所だけで測らないのがコツです。</p></div></li>
-    <li><div><h3>仕上げる</h3><p>接着剤が固まったら<strong>スペーサーを必ず抜き</strong>、巾木を付けて壁ぎわのすき間を隠します。</p></div></li>
+    <li><div><h3>確認する</h3><figure><img src="images/diy/step1.webp" alt="箱から出した床板を両手で持って確かめる絵" width="840" height="560" loading="lazy" decoding="async"><figcaption>表面・端・実をチェック</figcaption></figure><p>枚数・長さ・表面・実（さね）の割れを、張る前にご確認ください。初期不良や配送中の破損は、<strong>受け取りから7日以内</strong>にご連絡いただければ、交換または返金で対応いたします。</p></div></li>
+    <li><div><h3>なじませる</h3><figure><img src="images/diy/step2.webp" alt="部屋に床板を広げて置いている絵" width="840" height="560" loading="lazy" decoding="async"><figcaption>2〜3日以上、広げておく</figcaption></figure><p>梱包を開けて、<strong>張る部屋に2〜3日以上（できれば1週間ほど）</strong>広げて置きます。すぐに張ると、あとからすき間や反りが出やすくなります。直射日光、エアコンの風、湿気の多い場所は避けてください。</p></div></li>
+    <li><div><h3>仮に並べる</h3><figure><img src="images/diy/step3.webp" alt="床板を仮に並べて順番を決めている絵" width="840" height="560" loading="lazy" decoding="async"><figcaption>色と節のバランスを見る</figcaption></figure><p>色合いや節のバランスを見て、張る順番を決めます。気になる板は、端の切り使いや目立たない場所に回すときれいに仕上がります。</p></div></li>
+    <li><div><h3>下地を整える</h3><figure><img src="images/diy/step4.webp" alt="下地の合板に掃除機をかけている絵" width="840" height="560" loading="lazy" decoding="async"><figcaption>ゴミ・ほこりを取る</figcaption></figure><p>きしみや傾きがないかを確かめ、ゴミやほこりを掃除機で取ります。</p></div></li>
+    <li><div><h3>接着剤を塗る</h3><figure><img src="images/diy/step5.webp" alt="床板の裏面に接着剤を3本の筋状に塗っている絵" width="840" height="560" loading="lazy" decoding="async"><figcaption>裏面に、筋状に3本</figcaption></figure><p>張る板の<strong>裏面</strong>に、板の長さ方向へ3本、筋状に塗ります。<strong>実の部分には付けないでください</strong>。板が動けなくなり、床鳴りや突き上げの原因になります。</p></div></li>
+    <li><div><h3>板を置く</h3><figure><img src="images/diy/step6.webp" alt="当て木を当ててゴムハンマーで板をはめている絵" width="840" height="560" loading="lazy" decoding="async"><figcaption>当て木ごしに軽くたたく</figcaption></figure><p>実の<strong>出っ張りを部屋側（壁とは逆側）</strong>に向けます。1列目は<strong>壁から5〜10mm</strong>あけます。2列目からは当て木で軽くたたいてはめ、スペーサーで<strong>板の間を約0.3mm</strong>（冬はやや広め）あけます。</p></div></li>
+    <li><div><h3>釘を打つ</h3><figure><img src="images/diy/step7.webp" alt="板の出っ張りの付け根へ斜め45度に釘を打つ断面の絵" width="840" height="560" loading="lazy" decoding="async"><figcaption>出っ張りの付け根に45度</figcaption></figure><p>接着剤が固まる前に、<strong>出っ張りの付け根に斜め45度</strong>で、約30cmおきに打ちます。頭が出ないように沈めると、次の板で隠れて表からは見えません。</p><p class="dy-loop">このあと、5〜7を1列ごとにくり返します。</p></div></li>
+    <li><div><h3>最後の列を張る</h3><figure><img src="images/diy/step8.webp" alt="壁と床板の間の幅を巻尺で測っている絵" width="840" height="560" loading="lazy" decoding="async"><figcaption>残りの幅を数か所で測る</figcaption></figure><p>残りの幅を数か所で測って板を切り、壁ぎわを5〜10mmあけて接着剤で固定します。壁はまっすぐとは限らないので、1か所だけで測らないのがコツです。</p></div></li>
+    <li><div><h3>仕上げる</h3><figure><img src="images/diy/step9.webp" alt="壁ぎわに巾木を取り付けている絵" width="840" height="560" loading="lazy" decoding="async"><figcaption>巾木ですき間を隠す</figcaption></figure><p>接着剤が固まったら<strong>スペーサーを必ず抜き</strong>、巾木を付けて壁ぎわのすき間を隠します。</p></div></li>
   </ol>
 
   <h2 id="tools">道具と材料の選び方</h2>
   <div class="dy-tools">
-    <div><h3>接着剤</h3><p>表示で<strong>「木質フローリング用」「ウレタン系」の両方</strong>を確かめてください。</p><p>水性の木工用ボンドは、反りや床鳴りの原因になるため使えません。</p><p class="dy-ex"><span>代表例</span>コニシ「ボンド 床職人 KU928C-X」<br>600mLの「アプリパック」が手軽です</p></div>
-    <div><h3>釘・ビス</h3><p>長さの目安は、厚み15mmの板で<strong>38〜45mm</strong>、12mmの板で30mm前後です。</p><p>ビスは<strong>細いフローリング用</strong>が、実が割れにくく安心です。割れが心配なときは、先に細い下穴をあけます。</p><p class="dy-ex"><span>代表例</span>八幡ねじ「ミニビス フローリングNP」<br>15mmの板：2.4×38mm／12mmの板：2.4×32mm</p></div>
-    <div><h3>スペーサー</h3><p>市販の<strong>「フローリング用スペーサー 0.3mm」</strong>が便利です。</p><p>抜き忘れないよう、目立つ色のものがおすすめです。</p><p class="dy-ex"><span>代用するなら</span>名刺1枚（およそ0.3mm）</p></div>
+    <div><h3>接着剤</h3><p>表示で<strong>「木質フローリング用」「ウレタン系」の両方</strong>を確かめてください。</p><p>水性の木工用ボンドは、反りや床鳴りの原因になるため使えません。</p><p class="dy-ex"><span>代表例</span>コニシ「ボンド 床職人 <span class="nw">KU928C-X</span>」<br>600mLのアルミパック「アプリパック」<em>1本 1,100〜1,500円ほど＋送料</em></p><p class="dy-shop"><a class="az" href="https://www.amazon.co.jp/s?k=%E5%BA%8A%E8%81%B7%E4%BA%BA%20KU928C-X%20600ml" target="_blank" rel="noopener nofollow" data-cta="diy_amazon_bond">Amazonで探す</a><a class="rk" href="https://search.rakuten.co.jp/search/mall/%E5%BA%8A%E8%81%B7%E4%BA%BA%20KU928C-X%20600ml/" target="_blank" rel="noopener nofollow" data-cta="diy_rakuten_bond">楽天で探す</a></p></div>
+    <div><h3>釘・ビス</h3><p>長さの目安は、厚み15mmの板で<strong>38〜45mm</strong>、12mmの板で30mm前後です。</p><p>ビスは<strong>細いフローリング用</strong>が、実が割れにくく安心です。割れが心配なときは、先に細い下穴をあけます。</p><p class="dy-ex"><span>代表例</span>八幡ねじ「ミニビス フローリングNP」<br>15mmの板：2.4×38mm<br>12mmの板：2.4×32mm<em>約420本入り 1,800〜2,500円ほど＋送料</em></p><p class="dy-shop"><b>38mm</b><a class="az" href="https://www.amazon.co.jp/s?k=%E5%85%AB%E5%B9%A1%E3%81%AD%E3%81%98%20%E3%83%9F%E3%83%8B%E3%83%93%E3%82%B9%20%E3%83%95%E3%83%AD%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%202.4%C3%9738" target="_blank" rel="noopener nofollow" data-cta="diy_amazon_screw38">Amazonで探す</a><a class="rk" href="https://search.rakuten.co.jp/search/mall/%E5%85%AB%E5%B9%A1%E3%81%AD%E3%81%98%20%E3%83%9F%E3%83%8B%E3%83%93%E3%82%B9%20%E3%83%95%E3%83%AD%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%202.4%C3%9738/" target="_blank" rel="noopener nofollow" data-cta="diy_rakuten_screw38">楽天で探す</a></p><p class="dy-shop"><b>32mm</b><a class="az" href="https://www.amazon.co.jp/s?k=%E5%85%AB%E5%B9%A1%E3%81%AD%E3%81%98%20%E3%83%9F%E3%83%8B%E3%83%93%E3%82%B9%20%E3%83%95%E3%83%AD%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%202.4%C3%9732" target="_blank" rel="noopener nofollow" data-cta="diy_amazon_screw32">Amazonで探す</a><a class="rk" href="https://search.rakuten.co.jp/search/mall/%E5%85%AB%E5%B9%A1%E3%81%AD%E3%81%98%20%E3%83%9F%E3%83%8B%E3%83%93%E3%82%B9%20%E3%83%95%E3%83%AD%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%202.4%C3%9732/" target="_blank" rel="noopener nofollow" data-cta="diy_rakuten_screw32">楽天で探す</a></p></div>
+    <div><h3>スペーサー</h3><p>板と板の間を<strong>約0.3mm</strong>あけるために、はさんでおく薄い板です。</p><p>抜き忘れないよう、目立つ色のものがおすすめです。</p><p class="dy-ex"><span>手軽なのは</span>いらない名刺やカード1枚（およそ0.3mm）<em>ご家庭にあるもので代用できます</em></p></div>
   </div>
-  <p class="dy-note">代表例は、迷ったときの目安としてのご紹介です。同じ用途・寸法のものであれば、ほかのメーカーの品でもかまいません。お使いの際は、商品の説明書もご確認ください。</p>
+  <p class="dy-note">代表例は、迷ったときの目安としてのご紹介です。同じ用途・寸法のものであれば、ほかのメーカーの品でもかまいません。お使いの際は、接着剤を押し出すガンが必要かどうかなど、商品の説明もご確認ください。<br>価格は2026年12月に楽天市場で調べた目安です。リンク先はAmazon・楽天市場の検索結果で、販売しているのは各ショップです。</p>
   <p class="dy-list"><strong>そのほかに用意するもの</strong>：メジャー・さしがね／ノコギリか丸ノコ／当て木とゴムハンマー／金づちとポンチ、またはインパクトドライバー／掃除機／巾木</p>
 
   <h2 id="wood">天然の木の特徴</h2>
   <ul style="padding-left:1.3em;margin:0;">
     <li>木目・色合い・節は1枚ごとに異なり、写真とも違いがあります。色は、年月とともに飴色へ変わっていきます。</li>
     <li>節や欠けはパテや埋木で補修してから出荷していますが、自然の板のため、<strong>小さな欠けやへこみが多少残る場合があります</strong>。寸法にもわずかな誤差があります。</li>
-    <li>木の伸び縮みで、まれに節まわりのパテが浮いたり取れたりすることがあります。市販の木部用パテ（代表例：コニシ「ボンド ウッドパテ」）で埋め、乾いてから軽く磨けば直せます。</li>
+    <li>木の伸び縮みで、まれに節まわりのパテが浮いたり取れたりすることがあります。市販の木部用パテ（代表例：コニシ「ボンド ウッドパテ」<a href="https://www.amazon.co.jp/s?k=%E3%82%B3%E3%83%8B%E3%82%B7%20%E3%83%9C%E3%83%B3%E3%83%89%20%E3%82%A6%E3%83%83%E3%83%89%E3%83%91%E3%83%86" target="_blank" rel="noopener nofollow" data-cta="diy_amazon_putty">Amazon</a>・<a href="https://search.rakuten.co.jp/search/mall/%E3%82%B3%E3%83%8B%E3%82%B7%20%E3%83%9C%E3%83%B3%E3%83%89%20%E3%82%A6%E3%83%83%E3%83%89%E3%83%91%E3%83%86/" target="_blank" rel="noopener nofollow" data-cta="diy_rakuten_putty">楽天</a>）で埋め、乾いてから軽く磨けば直せます。</li>
     <li>冬は乾燥で板の間にすき間ができることがあります。<strong>多くは夏に自然と閉じます</strong>ので、まずは1年ほど様子をご覧ください。</li>
   </ul>
+
+  <h2 id="pro">プロに相談・依頼できるサービス</h2>
+  <p style="margin:0 0 16px;">当店は床板をつくる会社のため、現場ごとの細かい施工までは把握しきれていません。「ここだけ聞きたい」「やっぱり任せたい」というときは、こうしたサービスもあります。</p>
+  <div class="dy-pro">
+    <div><p class="who">自分で張りたいけれど、聞きながら進めたい</p><h3>ココナラ</h3><p>建築士やDIYの経験者に、チャットやビデオ通話などで相談できます。部屋の写真を見せて聞けるか、購入前に確かめておくと安心です。</p>
+      <p class="yen"><span>相談の目安</span><b>1,000〜5,000円ほど</b>／1回</p><a href="https://coconala.com/search?keyword=DIY%20%E7%9B%B8%E8%AB%87" target="_blank" rel="noopener nofollow" data-cta="diy_pro_coconala">ココナラで「DIY 相談」を見る</a></div>
+    <div><p class="who">張るところから任せたい</p><h3>くらしのマーケット</h3><p>料金と口コミを見比べて、業者さんを自分で選んで予約できます。</p>
+      <p class="yen"><span>張り替えの目安（居室10㎡＝約6畳）</span><b>11万〜15万円ほど</b></p><a href="https://curama.jp/wood-flooring-replacement/" target="_blank" rel="noopener nofollow" data-cta="diy_pro_curama">くらしのマーケットで見る</a></div>
+    <div><p class="who">何社かの見積もりを比べたい</p><h3>ミツモア</h3><p>質問に答えると、複数の業者さんから見積もりが届きます。見積もりは無料です。</p>
+      <p class="yen"><span>約6畳（10㎡）に換算した目安</span>今の床に重ねて張る <b>4.8万〜8万円ほど</b><br>張り替える <b>8.4万〜14万円ほど</b></p><a href="https://meetsmore.com/services/floor-exchange" target="_blank" rel="noopener nofollow" data-cta="diy_pro_meetsmore">ミツモアで見る</a></div>
+    <div><p class="who">道具だけ借りたい</p><h3>ホームセンター（例：コーナン）</h3><p>丸ノコや電動ドリルなどを、2泊3日から借りられます。扱う道具は店舗ごとに違うため、行く前にご確認ください。</p>
+      <p class="yen"><span>工具レンタル</span><b>有料</b>（道具・店舗によって違います）</p><a href="https://www.hc-kohnan.com/service/stores/" target="_blank" rel="noopener nofollow" data-cta="diy_pro_kohnan">コーナンの店舗サービスを見る</a></div>
+  </div>
+  <p class="dy-note">金額は、2026年12月に各サイトの掲載内容を当店で調べた目安です。実際の料金は、広さ・下地の状態・地域で変わります。ミツモアの目安は、複合フローリング（合板の床材）のものです。<strong>無垢材の施工や、ご自分で用意した床板の持ち込みができるか</strong>は、先に業者さんへご確認ください。いずれも当店との提携はなく、ご参考としてのご紹介です。</p>
 
   <h2>もっとくわしく</h2>
   <div class="dy-more">
@@ -148,7 +195,7 @@
       <a href="order.html" data-cta="diy_quote" style="background:#e07b24;color:#fff;">見積もりを依頼する（無料）</a>
       <a href="sample.html" data-cta="diy_sample" style="background:#fff;color:var(--wood-dark);border:1.5px solid var(--wood-dark);">無料サンプルを申し込む</a>
     </div>
-    <p style="margin:0;font-size:.84rem;">お近くに相談できる方がいらっしゃらない場合は、ココナラ（DIYに詳しい方にオンラインで相談）、くらしのマーケット（業者さんを自分で選んで依頼）、ミツモア（複数の業者さんから見積もり）といったサービスもあります。当店との提携はなく、ご参考としてのご紹介です。</p>
+    <p style="margin:0;font-size:.84rem;">お近くに相談できる方がいらっしゃらない場合は、<a href="#pro">プロに相談・依頼できるサービス</a>もご覧ください。</p>
   </section>
 </main>
 
