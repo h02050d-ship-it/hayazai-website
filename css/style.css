@@ -108,53 +108,34 @@ h1,h2,h3 { font-family: 'Noto Serif JP', Georgia, serif; line-height: 1.4; }
 .site-logo { flex-direction: row; gap: 14px; }
 .site-logo .logo-stack { display: inline-flex; flex-direction: column; align-items: center; }
 
-/* 吹き出し「桧といえば！」→ 林材木店 */
+/* 吹き出し「桧といえば！」→ 林材木店（桧色。形は components.js の SVG） */
+.site-logo { gap: 6px; }
 .site-logo .logo-bubble {
-  position: relative;
-  display: inline-block;
-  padding: 5px 11px 6px;
-  background: #fffaf0;
-  border: 2px solid var(--wood-dark);
-  border-radius: 999px;
-  font-family: 'Noto Sans JP', sans-serif;
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--wood-dark);
-  transform: rotate(-6deg) translateY(-3px);
-  box-shadow: 2px 2px 0 rgba(61,43,31,0.18);
+  flex-shrink: 0;
+  overflow: visible;
+  transform: rotate(-4deg);
   animation: logoBubblePop .6s cubic-bezier(.3,1.6,.5,1) .3s both;
 }
-.site-logo .logo-bubble b { color: #e07b1a; font-weight: 900; margin-left: 1px; }
-.site-logo .logo-bubble::before,
-.site-logo .logo-bubble::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  border-style: solid;
+.site-logo .logo-bubble path { fill: #fbeccb; stroke: #b4875a; stroke-width: 1.8; stroke-linejoin: round; }
+.site-logo .logo-bubble text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  fill: #4a3020;
 }
-.site-logo .logo-bubble::before {
-  right: -11px;
-  margin-top: -2px;
-  border-width: 6px 0 6px 11px;
-  border-color: transparent transparent transparent var(--wood-dark);
-  transform: rotate(14deg);
-}
-.site-logo .logo-bubble::after {
-  right: -7px;
-  margin-top: -1px;
-  border-width: 4px 0 4px 8px;
-  border-color: transparent transparent transparent #fffaf0;
-  transform: rotate(14deg);
-}
+.site-logo .logo-bubble tspan { fill: #e07b24; }
 @keyframes logoBubblePop {
-  0%   { opacity: 0; transform: rotate(-6deg) translateY(-3px) scale(.4); }
-  100% { opacity: 1; transform: rotate(-6deg) translateY(-3px) scale(1); }
+  0%   { opacity: 0; transform: rotate(-4deg) scale(.4); }
+  100% { opacity: 1; transform: rotate(-4deg) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) { .site-logo .logo-bubble { animation: none; } }
 @media (max-width: 480px) {
-  .site-logo { gap: 10px; }
-  .site-logo .logo-bubble { font-size: 0.62rem; padding: 4px 8px 5px; border-width: 1.5px; }
+  .site-logo { gap: 4px; }
+  .site-logo .logo-bubble { width: 101px; height: 29px; }
+}
+@media (max-width: 350px) {
+  .site-logo .logo-bubble { width: 84px; height: 24px; }
 }
 
 .site-logo .logo-name {
@@ -1547,8 +1528,12 @@ h1,h2,h3 { font-family: 'Noto Serif JP', Georgia, serif; line-height: 1.4; }
   .hamburger { display: flex; }
 }
 @media (min-width: 769px) and (max-width: 900px) {
-  .header-nav .nav-pills { gap: 6px; }
-  .header-nav .nav-pill { padding: 5px 10px; font-size: 0.74rem; }
+  .site-header .header-inner { gap: 12px; padding: 0 18px; }
+  .header-nav .nav-pills { gap: 5px; }
+  .header-nav .nav-pills .nav-pill { padding: 5px 8px; font-size: 0.7rem; }
+}
+@media (max-width: 768px) {
+  .site-header .header-inner { padding: 0 20px; gap: 12px; }
 }
 .header-nav .nav-pill {
   display: inline-flex;
