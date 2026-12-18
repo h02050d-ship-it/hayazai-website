@@ -70,7 +70,7 @@ def vdim(x, y1, y2, label, color=DIM, size=16, left=True):
     )
 
 
-W, H = 1200, 1400
+W, H = 1200, 1430
 svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">',
        f'<rect width="{W}" height="{H}" fill="#fff"/>']
 
@@ -150,7 +150,7 @@ s3 = 7.2
 top3 = 1015
 svg.append(f'<text x="60" y="{top3}" font-size="22" font-weight="700" fill="{INK}">③ 1枚の加工寸法</text>')
 ox3 = 600 - 56.5 * s3
-oy3 = top3 + 120
+oy3 = top3 + 150
 svg.append(board(ox3, oy3, s3, 0, WOOD_A))
 X3 = lambda mm: ox3 + mm * s3
 Y3 = lambda mm: oy3 + mm * s3
@@ -159,6 +159,8 @@ yd = oy3 - 50
 svg.append(hdim(X3(0), X3(8), yd, Y3(T_TOP) - 4, "8", DIM, 15, ext2=Y3(1) - 4))
 svg.append(hdim(X3(8), X3(109), yd, Y3(1) - 4, "面 101", DIM, 16))
 svg.append(hdim(X3(109), X3(113), yd, Y3(1) - 4, "4", DIM, 15, ext2=Y3(G_BOT) - 4))
+# 全幅 113（端から端まで）
+svg.append(hdim(X3(0), X3(113), oy3 - 98, yd - 8, "全幅 113（板の端から端まで）", INK, 17, 700))
 # 下側: 10 / 11
 yb = Y3(12) + 46
 svg.append(hdim(X3(0), X3(10), yb, Y3(T_BOT) + 4, "10", DIM, 15, above=False, ext2=Y3(12) + 4))
