@@ -103,6 +103,10 @@
       color: var(--wood-dark);
     }
 
+    .product-danmen { margin: 4px 0 20px; }
+    .product-danmen img { width: 100%; height: auto; border: 1px solid #e8ddd0; border-radius: 6px; background: #fff; }
+    .product-danmen figcaption { font-size: 0.78rem; color: var(--text-light); margin-top: 6px; }
+
     .product-price-box {
       background: var(--wood-cream);
       border-radius: 8px;
@@ -196,6 +200,13 @@
     <h1 id="product-name"></h1>
 
     <table class="product-spec-table" id="product-spec"></table>
+
+    <figure class="product-danmen" id="panel-danmen" hidden>
+      <a href="images/hameita/hameita_mesukashi_danmen.png" target="_blank" rel="noopener">
+        <img src="images/hameita/hameita_mesukashi_danmen.webp" alt="桧羽目板（本実・目透し）の断面図。厚さ12mm、働き幅103mm、板の見える面101mm、板と板のあいだの目地2mm" width="1200" height="1400" loading="lazy" decoding="async">
+      </a>
+      <figcaption>断面図（クリックで拡大）｜働き幅103mm＝見える面101mm＋目地2mm</figcaption>
+    </figure>
 
     <div class="product-quality-desc" id="quality-desc"></div>
 
@@ -359,13 +370,16 @@ function initProduct() {
   // 商品名
   document.getElementById('product-name').textContent = p.name;
 
-  // 仕様表
+  // 仕様表（働き103の羽目板＝本実・目透し2mm → 断面図も表示）
+  const isMesukashi103 = (p.cat === 'panel' || /羽目板/.test(p.name)) && Number(p.width) === 103;
+  if (isMesukashi103) document.getElementById('panel-danmen').hidden = false;
   document.getElementById('product-spec').innerHTML = `
     <tr><th>カテゴリ</th><td>${CAT_LABELS[p.cat] || p.cat}</td></tr>
     <tr><th>樹種</th><td>国産桧（ヒノキ）</td></tr>
     <tr><th>グレード</th><td>${p.grade}級品</td></tr>
     <tr><th>節</th><td>${p.quality}</td></tr>
-    <tr><th>寸法</th><td>${p.thick}mm × ${p.width}mm × ${p.length}mm</td></tr>
+    <tr><th>寸法</th><td>${isMesukashi103 ? `厚さ${p.thick}mm × <strong>働き幅${p.width}mm</strong> × 長さ${p.length}mm` : `${p.thick}mm × ${p.width}mm × ${p.length}mm`}</td></tr>
+    ${isMesukashi103 ? '<tr><th>加工</th><td>本実・目透し（<strong>目地 2mm</strong>）<br><small>働き幅103mm＝見える面101mm＋目地2mm</small></td></tr>' : ''}
     <tr><th>セット枚数</th><td>${p.qty}枚入</td></tr>
     <tr><th>仕上げ</th><td>超仕上げ（カンナ仕上げ）</td></tr>
     <tr><th>乾燥方法</th><td>天然乾燥</td></tr>
